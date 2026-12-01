@@ -24,8 +24,18 @@ claude plugin install cue
 gemini extensions install https://github.com/luvdtu/cue-skills
 ```
 
-### OpenAI Codex & Cursor Plugins
-This repo also ships native manifests for **OpenAI Codex** (`.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`), **Cursor** (`.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json`), and the portable **Agent Plugins** root manifest (`plugin.json`). Install via `npx skills add luvdtu/cue-skills` or clone directly into your local plugin directory (`~/.cursor/plugins/local/cue` or Codex marketplace).
+### OpenAI Codex Plugin
+```bash
+npx skills add luvdtu/cue-skills
+# Or load native Codex plugin manifests (.codex-plugin/plugin.json & .agents/plugins/marketplace.json)
+```
+
+### Cursor Plugin
+```bash
+npx skills add luvdtu/cue-skills
+# Or clone directly into Cursor's local plugin folder:
+git clone https://github.com/luvdtu/cue-skills ~/.cursor/plugins/local/cue
+```
 
 ---
 
@@ -33,8 +43,8 @@ This repo also ships native manifests for **OpenAI Codex** (`.codex-plugin/plugi
 
 | Command | What It Does |
 | :--- | :--- |
-| **`/cue <prompt>`** or **`<prompt> /cue`** | Refines your prompt silently using Cue's 4-part compiler logic and **returns only the finished result directly in one turn**. |
-| **`/cue-preview <prompt>`** *(or `/cue preview <prompt>`)* | Outputs **only the optimized 4-part prompt** without executing it, so you can review, edit, or copy it first. |
+| **`/cue <prompt>`** or **`<prompt> /cue`** | Structures your prompt using Cue's 4-part compiler logic and **delivers the finished result directly in one turn**. |
+| **`/cue-preview <prompt>`** *(or `/cue preview <prompt>`)* | Outputs **only the optimized 4-part prompt** (with raw secrets masked as `[REDACTED_SECRET]`) without executing it, so you can review, edit, or copy it first. |
 | **`/cue-last`** *(or `/cue last`)* | Prints the 4-part refined prompt used on your previous `/cue` turn (with raw secrets masked as `[REDACTED_SECRET]`). |
 
 *(In agents without slash commands, prefix with `cue:`, `cue: preview`, or `cue: last`.)*
