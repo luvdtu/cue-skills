@@ -1,0 +1,101 @@
+# Cue Agent Skill (`cue-skills`)
+
+**Type `/cue <your rough prompt>` (or `<your rough prompt> /cue`) in Claude Code, Antigravity, Codex, Cursor, or Windsurf. Cue refines your prompt silently using [Cue](https://cueprompt.in)'s exact 4-part compiler logic and executes it directly in one turn — on your own tokens, with zero API keys.**
+
+---
+
+## Install in One Command
+
+```bash
+npx skills add luvdtu/cue-skills
+```
+
+Works across **Claude Code, Antigravity, OpenAI Codex, Cursor, Windsurf, GitHub Copilot**, and any agent supporting the open [Agent Skills](https://agentskills.io) standard.
+
+---
+
+## Commands
+
+| Command | What It Does |
+| :--- | :--- |
+| **`/cue <prompt>`** or **`<prompt> /cue`** | Refines your prompt silently using Cue's 4-part compiler logic and **returns only the finished result directly in one turn**. |
+| **`/cue preview <prompt>`** | Outputs **only the optimized 4-part prompt** without executing it, so you can review, edit, or copy it first. |
+| **`/cue last`** | Prints the 4-part refined prompt used on your previous `/cue` turn (with raw secrets masked as `[REDACTED_SECRET]`). |
+
+*(In agents without slash commands, prefix with `cue:`, `cue: preview`, or `cue: last`.)*
+
+---
+
+## What Cue Actually Does (Rules & Invariants)
+
+Ported directly from Cue's production compiler (`cue-compiler.js`):
+
+1. **100% Verbatim Preservation:** Never drops, blurs, or alters exact quotes, code snippets, URLs, file paths, numbers, dates, error codes, or constraints from your draft.
+2. **Conversation History Isolation (Latest-Wins):** Ignores prior chat turns on standalone prompts; pulls only referenced prior turns (using the latest decision if you changed direction) with **zero workspace crawling** during refinement.
+3. **Front-Load `Goal`, End-Load `Output`:** Built around the *Lost in the Middle* U-shaped transformer attention curve (Liu et al., Stanford / TACL 2024).
+4. **Zero Fake Expert Personas:** Strips `"Act as a world-class 10x engineer"` fluff on coding, math, and analytical tasks (Zheng et al., EMNLP 2024).
+5. **Turn-One Specification Discipline:** Reduces the ~39% multi-turn accuracy drop from underspecified first turns (Laban et al., 2025).
+6. **Reasoning-Native & Safe:** Skips redundant `"think step-by-step"` boilerplate, pauses before live irreversible destructive actions (like `DROP TABLE` or `git push --force`), and masks raw secrets in `/cue last`.
+
+---
+
+## Examples (`/cue preview`)
+
+### 1. Messy 7-Word Planning Prompt -> Production Spec
+**You type:**
+```text
+/cue preview plan a webhook retry system for billing
+```
+
+**Cue compiles:**
+```markdown
+Goal:
+Design a production-ready webhook delivery and retry architecture for a billing service.
+
+Criteria:
+- Define exponential backoff with jitter, a 72-hour max retry window, and dead-letter handling so transient outages recover without thundering herds.
+- Enforce idempotency keys and HMAC signature verification so duplicate deliveries never double-process billing events.
+- Include concrete database tables (`webhook_endpoints`, `webhook_deliveries`) and state transitions (`pending`, `succeeded`, `retrying`, `dead_letter`).
+
+Output:
+Deliver the architecture overview, database schema, retry state machine, and failure-handling checklist directly.
+```
+
+### 2. Detailed Technical Draft -> 100% Verbatim Preservation
+**You type:**
+```text
+/cue preview our v1 API is GET /v1/events?offset=20&limit=50 and we are switching to cursor pagination GET /v2/events?cursor=eyJ...&limit=50 with v1 sunset on March 1 2027, write the customer migration guide
+```
+
+**Cue compiles:**
+```markdown
+Goal:
+Write a customer-facing API migration guide for moving from v1 offset pagination to v2 cursor pagination before the March 1, 2027 sunset.
+
+Context:
+- v1 endpoint: `GET /v1/events?offset=20&limit=50` (sunset: March 1, 2027).
+- v2 endpoint: `GET /v2/events?cursor=eyJ...&limit=50`.
+
+Criteria:
+- State the breaking change and the March 1, 2027 v1 sunset date prominently in the opening lines.
+- Show concrete Before (v1) vs. After (v2) HTTP request and JSON response examples.
+- Instruct developers to treat cursors as opaque strings and check `next_cursor: null` / `has_more: false` for end-of-list detection.
+- Cover invalid/expired cursor error handling and max `limit` behavior.
+
+Output:
+Return only the publishable markdown migration guide with no meta-commentary preamble.
+```
+
+*(With normal `/cue`, Cue applies this internally and immediately delivers the finished migration guide in one turn.)*
+
+---
+
+## Want Cue in Browser AI Chats Too?
+
+`cue-skills` covers your terminal and IDE. For **ChatGPT, Claude, Gemini, Perplexity, DeepSeek**, and 30+ other web AI interfaces, get the free Chrome extension at **[cueprompt.in](https://cueprompt.in)**.
+
+---
+
+## License
+
+MIT — see [LICENSE](./LICENSE).

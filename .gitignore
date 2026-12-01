@@ -1,0 +1,6 @@
+# Internal founder-board planning memos (not part of the public skill repo)
+founder/
+.env
+.env.*
+__pycache__/
+*.pyc

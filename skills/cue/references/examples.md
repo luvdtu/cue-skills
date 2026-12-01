@@ -1,0 +1,80 @@
+# Cue — Calibration Examples
+
+These examples show the internal 4-part specification Cue compiles from a rough draft + current chat memory (also what `/cue last` displays when requested). In normal `/cue` runs, Cue executes directly from this spec without printing it.
+
+---
+
+## Example 1: Feature Planning at Chat Start (`/cue <draft>`)
+
+**User types:**
+`/cue help me plan a webhook retry system for our billing service`
+
+**Internal 4-Part Spec (shown only if user later runs `/cue last`; `Context` omitted since no prior chat context exists):**
+```markdown
+Goal:
+Design a production-ready webhook delivery and retry architecture for a billing service.
+
+Criteria:
+- Define exponential backoff with jitter, max retry window (e.g., 72 hours), and dead-letter handling so transient outages recover cleanly without thundering herds.
+- Enforce idempotency keys and HMAC signature verification so duplicate deliveries never double-process billing events.
+- Include concrete schema tables (`webhook_endpoints`, `webhook_deliveries`) and state transitions (`pending`, `succeeded`, `retrying`, `dead_letter`).
+- Keep the plan scannable and directly actionable without generic introductory fluff.
+
+Output:
+Deliver the architecture overview, database schema, retry state machine, and failure-handling checklist directly.
+```
+
+---
+
+## Example 2: Suffix Trigger + Chat Memory Continuity (`<draft> /cue`)
+
+**Earlier in the same chat:**
+User already decided: 6-person backend team, moving cron jobs from Vercel (60s timeout) to Cloudflare Workers.
+
+**User types:**
+`write a short engineering RFC for this migration, keep it crisp /cue`
+
+**Internal 4-Part Spec (shown only on `/cue last`):**
+```markdown
+Goal:
+Draft a concise engineering RFC proposing the migration of scheduled jobs from Vercel Cron to Cloudflare Workers Cron Triggers.
+
+Context:
+- Audience: 6-person backend engineering team (from earlier chat).
+- Driver: Vercel 60s execution timeout limits on background jobs (from earlier chat).
+
+Criteria:
+- Open with a 3-sentence Executive Decision block (recommendation, impact, reversible rollback path) so reviewers grasp the proposal immediately.
+- Compare Vercel Cron vs. Cloudflare Workers in a compact markdown table covering timeouts, observability, local testing, and cost.
+- Include a 3-step rollout plan (shadow run, verification, cutover) with clear rollback triggers.
+- Keep total length under 550 words in direct engineering prose free of buzzwords.
+
+Output:
+Return only the finished markdown RFC ready to paste into Notion or GitHub.
+```
+
+---
+
+## Example 3: Detailed Technical Payload Preservation (`/cue <detailed draft>`)
+
+**User types:**
+`/cue our v1 API is GET /v1/events?offset=20&limit=50 and we are switching to cursor pagination GET /v2/events?cursor=eyJ...&limit=50 with v1 sunset on March 1 2027, write the customer migration guide`
+
+**Internal 4-Part Spec (100% of concrete details preserved verbatim):**
+```markdown
+Goal:
+Write a customer-facing API migration guide for moving from v1 offset pagination to v2 cursor pagination before the March 1, 2027 sunset.
+
+Context:
+- v1 endpoint: `GET /v1/events?offset=20&limit=50` (sunset: March 1, 2027).
+- v2 endpoint: `GET /v2/events?cursor=eyJ...&limit=50`.
+
+Criteria:
+- State the breaking change and the March 1, 2027 v1 sunset date prominently in the opening lines.
+- Show concrete Before (v1) vs. After (v2) HTTP request and JSON response examples.
+- Instruct developers to treat cursors as opaque strings and check `next_cursor: null` / `has_more: false` for end-of-list detection.
+- Cover invalid/expired cursor error handling and max `limit` behavior.
+
+Output:
+Return only the publishable markdown migration guide with no meta-commentary preamble.
+```
