@@ -2,7 +2,7 @@
 
 **A lightweight prompt optimizer, prompt enhancer, and prompt compiler for any coding agent or CLI.**
 
-Type `/cue <your rough prompt>` (or `<your rough prompt> /cue`) in **Claude Code, Gemini CLI, Antigravity, Codex, Cursor, Windsurf**, or any compatible agent. Cue refines your prompt silently using [Cue](https://cueprompt.in)'s 4-part prompt engineering structure and executes directly in one turn.
+Type `/cue <your rough prompt>` (or `<your rough prompt> /cue`) in **Claude Code, Gemini CLI, Antigravity, Codex, Cursor, Windsurf**, or any compatible agent. Cue structures your request using [Cue](https://cueprompt.in)'s 4-part prompt engineering framework and delivers the finished answer directly in one turn.
 
 ---
 

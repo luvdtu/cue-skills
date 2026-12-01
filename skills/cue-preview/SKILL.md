@@ -19,11 +19,12 @@ Compiles a rough draft into [Cue](https://cueprompt.in)'s 4-part engineering spe
 - Apply the Cue Compiler Invariants below to produce the optimized 4-part prompt.
 - **Output Format (Strict):** Output ONLY the optimized 4-part prompt (`Goal`, `Context`, `Criteria`, `Output` — omit `Context` if there is no concrete context) inside a single fenced `markdown` code block, followed by exactly one line:
   `Reply "go" to execute, or edit/copy above.`
+- **Secret Masking:** Always mask any raw secrets, tokens, passwords, or API keys from the user's draft or chat as `[REDACTED_SECRET]` before printing the preview.
 - Do **not** execute the task during `/cue-preview`. If the user replies `"go"` on the next turn, execute the compiled prompt immediately.
 
 ## Cue Compiler Invariants (Mirrored from `cue-compiler.js`)
 
-1. **100% Verbatim Preservation (Zero Information Loss):** Never drop, blur, alter, or paraphrase exact quotes, code snippets, URLs, file paths, numbers, dates, error codes, brand names, or constraints from the user's draft. Keep the user's full problem and stack scope intact.
+1. **100% Verbatim Preservation (With Secret Masking):** Never drop, blur, alter, or paraphrase exact quotes, code snippets, URLs, file paths, numbers, dates, error codes, brand names, or constraints from the user's draft — **except raw secrets, tokens, passwords, or API keys, which must always be masked as `[REDACTED_SECRET]`**. Keep the user's full problem and stack scope intact.
 2. **Conversation History Isolation (Latest-Wins):** Ignore prior chat turns completely unless the draft explicitly refers back to them (e.g., `"fix that bug"`, `"continue from above"`, `"make it better"`). When prior turns *are* referenced and a decision was reversed in chat, use the latest decision. Do not scan or crawl workspace files just to refine the prompt.
 3. **Zero Fabrication (Scoped):** Never invent user-specific facts (metrics, SLAs, percentages, company names, credentials). Use `[bracketed placeholders]` for missing user specifics, state sensible technical defaults explicitly, and use general domain knowledge freely.
 4. **Production-Grade Engineering Rigor (Zero Lazy Shortcuts):**
