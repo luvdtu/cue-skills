@@ -1,0 +1,21 @@
+{
+  "name": "cue-codex-marketplace",
+  "interface": {
+    "displayName": "Cue Prompt Optimizer"
+  },
+  "plugins": [
+    {
+      "name": "cue",
+      "description": "Prompt optimizer and prompt enhancer for OpenAI Codex. Type /cue with any rough prompt to get cleaner, sharper results on turn one.",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "NONE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

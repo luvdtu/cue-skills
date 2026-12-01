@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cue",
+  "version": "1.0.0",
+  "description": "Prompt optimizer, prompt enhancer, and prompt compiler for coding agents. Type /cue with any rough prompt to refine it with Cue's 4-part prompt engineering structure and get sharper turn-one results.",
+  "author": {
+    "name": "Luv Kanodia",
+    "url": "https://cueprompt.in"
+  },
+  "homepage": "https://cueprompt.in",
+  "repository": "https://github.com/luvdtu/cue-skills",
+  "license": "MIT",
+  "keywords": [
+    "cue",
+    "prompt",
+    "prompt-optimizer",
+    "prompt-enhancer",
+    "prompt-compiler",
+    "prompt-engineering",
+    "codex-plugin",
+    "cursor-plugin",
+    "claude-code-plugin"
+  ],
+  "skills": "./skills/"
+}

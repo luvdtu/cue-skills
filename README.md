@@ -24,6 +24,9 @@ claude plugin install cue
 gemini extensions install https://github.com/luvdtu/cue-skills
 ```
 
+### OpenAI Codex & Cursor Plugins
+This repo also ships native manifests for **OpenAI Codex** (`.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`), **Cursor** (`.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json`), and the portable **Agent Plugins** root manifest (`plugin.json`). Install via `npx skills add luvdtu/cue-skills` or clone directly into your local plugin directory (`~/.cursor/plugins/local/cue` or Codex marketplace).
+
 ---
 
 ## Commands

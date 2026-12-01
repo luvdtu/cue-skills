@@ -1,0 +1,22 @@
+{
+  "name": "cue",
+  "version": "1.0.0",
+  "description": "Prompt optimizer and prompt enhancer for Cursor. Type /cue with any rough prompt to refine it with Cue's 4-part prompt engineering structure and execute directly in one turn.",
+  "author": {
+    "name": "Luv Kanodia",
+    "url": "https://cueprompt.in"
+  },
+  "homepage": "https://cueprompt.in",
+  "repository": "https://github.com/luvdtu/cue-skills",
+  "license": "MIT",
+  "keywords": [
+    "cue",
+    "prompt",
+    "prompt-optimizer",
+    "prompt-enhancer",
+    "prompt-compiler",
+    "prompt-engineering",
+    "cursor-plugin"
+  ],
+  "skills": "./skills/"
+}
