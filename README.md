@@ -31,8 +31,8 @@ gemini extensions install https://github.com/luvdtu/cue-skills
 | Command | What It Does |
 | :--- | :--- |
 | **`/cue <prompt>`** or **`<prompt> /cue`** | Refines your prompt silently using Cue's 4-part compiler logic and **returns only the finished result directly in one turn**. |
-| **`/cue preview <prompt>`** | Outputs **only the optimized 4-part prompt** without executing it, so you can review, edit, or copy it first. |
-| **`/cue last`** | Prints the 4-part refined prompt used on your previous `/cue` turn (with raw secrets masked as `[REDACTED_SECRET]`). |
+| **`/cue-preview <prompt>`** *(or `/cue preview <prompt>`)* | Outputs **only the optimized 4-part prompt** without executing it, so you can review, edit, or copy it first. |
+| **`/cue-last`** *(or `/cue last`)* | Prints the 4-part refined prompt used on your previous `/cue` turn (with raw secrets masked as `[REDACTED_SECRET]`). |
 
 *(In agents without slash commands, prefix with `cue:`, `cue: preview`, or `cue: last`.)*
 
