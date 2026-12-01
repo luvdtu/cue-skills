@@ -1,0 +1,25 @@
+{
+  "name": "cue",
+  "version": "1.0.0",
+  "description": "Prompt optimizer and prompt enhancer for coding agents. Type /cue with any messy prompt to refine it using Cue's research-backed 4-part prompt engineering structure and get sharper turn-one results.",
+  "author": {
+    "name": "Luv Kanodia",
+    "url": "https://cueprompt.in"
+  },
+  "homepage": "https://cueprompt.in",
+  "repository": "https://github.com/luvdtu/cue-skills",
+  "license": "MIT",
+  "keywords": [
+    "cue",
+    "prompt",
+    "prompt-optimizer",
+    "prompt-enhancer",
+    "prompt-compiler",
+    "prompt-engineering",
+    "ai-prompt-optimizer",
+    "claude-prompt-optimizer",
+    "chatgpt-prompt-optimizer",
+    "developer-productivity"
+  ],
+  "skills": "./skills/"
+}

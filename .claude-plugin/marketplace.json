@@ -1,0 +1,35 @@
+{
+  "name": "cue-marketplace",
+  "owner": {
+    "name": "Luv Kanodia",
+    "url": "https://cueprompt.in"
+  },
+  "metadata": {
+    "description": "Official Cue prompt optimizer and prompt engineering plugin marketplace for coding agents.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "cue",
+      "source": "./",
+      "description": "Prompt optimizer and prompt enhancer for coding agents. Type /cue with any messy prompt to refine it with Cue's 4-part prompt engineering structure and execute directly in one turn.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Luv Kanodia",
+        "url": "https://cueprompt.in"
+      },
+      "homepage": "https://cueprompt.in",
+      "repository": "https://github.com/luvdtu/cue-skills",
+      "license": "MIT",
+      "keywords": [
+        "cue",
+        "prompt",
+        "prompt-optimizer",
+        "prompt-enhancer",
+        "prompt-compiler",
+        "prompt-engineering"
+      ],
+      "category": "productivity"
+    }
+  ]
+}

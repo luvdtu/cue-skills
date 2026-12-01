@@ -1,16 +1,28 @@
-# Cue Agent Skill (`cue-skills`)
+# Cue Agent Skill & Plugin (`cue-skills`)
 
-**Type `/cue <your rough prompt>` (or `<your rough prompt> /cue`) in Claude Code, Antigravity, Codex, Cursor, or Windsurf. Cue refines your prompt silently using [Cue](https://cueprompt.in)'s exact 4-part compiler logic and executes it directly in one turn — on your own tokens, with zero API keys.**
+**A lightweight prompt optimizer, prompt enhancer, and prompt compiler for any coding agent or CLI.**
+
+Type `/cue <your rough prompt>` (or `<your rough prompt> /cue`) in **Claude Code, Gemini CLI, Antigravity, Codex, Cursor, Windsurf**, or any compatible agent. Cue refines your prompt silently using [Cue](https://cueprompt.in)'s 4-part prompt engineering structure and executes directly in one turn.
 
 ---
 
-## Install in One Command
+## Install (Pick Your Agent)
 
+### Universal (Claude Code, Antigravity, Cursor, Codex, Windsurf, Copilot, +12 more)
 ```bash
 npx skills add luvdtu/cue-skills
 ```
 
-Works across **Claude Code, Antigravity, OpenAI Codex, Cursor, Windsurf, GitHub Copilot**, and any agent supporting the open [Agent Skills](https://agentskills.io) standard.
+### Claude Code Plugin
+```bash
+claude plugin marketplace add https://github.com/luvdtu/cue-skills
+claude plugin install cue
+```
+
+### Gemini CLI Extension
+```bash
+gemini extensions install https://github.com/luvdtu/cue-skills
+```
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: cue
-description: Refines rough thoughts, messy tickets, or vague prompts using Cue's exact 4-part compiler logic (Goal, Context, Criteria, Output), then executes directly in one turn without showing the prompt. Trigger ONLY when a message starts or ends with the standalone token "/cue" (case-insensitive, separated by whitespace), starts with "cue:", or invokes "/cue preview" or "/cue last". Do not trigger when "/cue" is part of a URL/path (e.g., "skills/cue"), appears mid-sentence in prose, or in general chat.
+description: Prompt optimizer, prompt enhancer, and prompt compiler for coding agents. Refines rough thoughts, messy tickets, or vague prompts using Cue's 4-part prompt engineering structure (Goal, Context, Criteria, Output), then executes directly in one turn without showing the prompt. Trigger ONLY when a message starts or ends with the standalone token "/cue" (case-insensitive, separated by whitespace), starts with "cue:", or invokes "/cue preview" or "/cue last". Do not trigger when "/cue" is part of a URL/path (e.g., "skills/cue"), appears mid-sentence in prose, or in general chat.
 argument-hint: "<your prompt>"
 license: MIT
 metadata:
