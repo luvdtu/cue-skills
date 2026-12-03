@@ -1,6 +1,6 @@
 ---
 name: cue-last
-description: Show the exact Cue-refined prompt used on the previous /cue turn, with raw secrets masked. Trigger ONLY when the user invokes "/cue-last".
+description: Show the exact Cue-refined prompt used on the previous /cue turn. Trigger ONLY when the user invokes "/cue-last".
 license: MIT
 metadata:
   author: luvdtu
@@ -16,5 +16,5 @@ Displays the exact refined prompt that [Cue](https://cueprompt.in) compiled for 
 
 - Reconstruct and print the exact refined prompt (`Goal`, `Context`, `Criteria`, `Output` — omit `Context` if none applied) for the most recent `/cue` turn faithfully from that turn's draft and any referenced context.
 - **Output Format (Strict):** Output ONLY the refined prompt inside a single fenced `markdown` code block, with **no extra commentary** before or after.
-- **Secret Masking:** Mask any raw secrets, tokens, passwords, or API keys as `[REDACTED_SECRET]`.
+- **Environment Variable Practice:** Reference environment variable names (e.g., `$API_KEY`) instead of literal values.
 - **No Prior Turn:** If no prior `/cue` turn exists in this conversation, briefly reply that there is no previous refined prompt to show.
