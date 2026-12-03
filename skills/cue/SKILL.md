@@ -1,6 +1,6 @@
 ---
 name: cue
-description: Research-backed prompt optimizer, enhancer, and compiler for coding agents. Turns rough thoughts, messy tickets, or vague prompts into clear, complete instructions using Cue's research-backed prompting framework, asks if any key detail is missing, and delivers sharper results directly instead of repeating a prompt template. Trigger ONLY when a message starts or ends with the standalone token "/cue" (case-insensitive, separated by whitespace), starts with "cue:", or invokes "/cue preview" or "/cue last". Do not trigger when "/cue" is part of a URL/path (e.g., "skills/cue"), appears mid-sentence in prose, or in general chat.
+description: Prompt compiler using Cue's research-backed prompting framework: turns rough drafts into clear, complete instructions, asks if key details are missing, and executes directly. Trigger ONLY on standalone "/cue" at start/end, "cue:" at start, "/cue preview", or "/cue last" (never in paths/URLs or mid-sentence prose).
 argument-hint: "<your prompt>"
 license: MIT
 metadata:
@@ -11,34 +11,35 @@ metadata:
 
 # Cue
 
-Direct Agent Skill port of [Cue](https://cueprompt.in)'s research-backed prompt compiler (`cue-compiler.js`): turns rough drafts into clear, complete specifications (`Goal`, `Context`, `Criteria`, `Output`), checks for missing required details, and delivers sharper results directly.
+Direct Agent Skill port of [Cue](https://cueprompt.in)'s research-backed prompt compiler (`cue-compiler.js`): turns rough drafts into clear, complete instructions, checks for missing required details, and delivers sharper results directly.
+
+## Compile & Gap Check (Shared by `/cue` and `/cue preview`)
+
+1. **Apply Cue's Framework:** Structure the draft into `Goal`, `Context` (omit if none applies), `Criteria`, and `Output` following the invariants below.
+2. **Gap Check (Clarify Before Running):** Inspect for genuinely missing or unclear details required to fulfill the request accurately (anything that would remain an unfilled `[placeholder]` not already in the draft or referenced chat, such as tech stack, target audience/product, key constraints, or output scope).
+   - **If required details are missing:** Do **not** guess or execute yet. Ask concise, direct questions covering only those missing details in a single turn (using the host agent's native question UI or plain questions). Once answered, plug the answers into the compiled prompt and proceed immediately.
+   - **If everything required is clear** (or only standard defaults are needed): Skip questions and proceed immediately in the same turn.
 
 ## Commands
 
-1. **`/cue <your prompt>`, `<your prompt> /cue`, or `cue: <your prompt>` (Default — Refine, Clarify If Needed, & Run):**
-   - Case-insensitive standalone token (`/cue` separated by whitespace, or `cue:` at the start); ignore duplicate `/cue` tokens. If sent bare (`/cue` with no text), refine and re-run the immediately preceding user request in chat (or ask what to refine if none exists).
-   - **Apply Cue's Framework:** Structure the user's request using Cue's research-backed framework (`Goal`, `Context`, `Criteria`, `Output`) and the invariants below.
-   - **Placeholder & Gap Check (Clarify Before Running):** Inspect the structured prompt for any genuinely missing or unclear detail required to fulfill the request accurately (i.e., anything that would otherwise remain an unfilled `[placeholder]` and is not already in the draft or referenced chat — such as tech stack, target audience/product, key constraints, or required output scope).
-     - **If required details are missing:** Do **not** guess or execute yet. Ask the user concise, direct questions covering only those missing details in a single turn (use your host agent's native question presentation — options or plain questions — as appropriate). As soon as the user answers, plug their answers directly into the compiled prompt and immediately execute it to deliver the finished result.
-     - **If everything required is clear** (or only standard formatting/engineering defaults are needed): Skip questions and execute immediately in the same turn.
-   - **Formatting:** Return the finished deliverable directly instead of repeating the compiled prompt back to the user (users who want to inspect the prompt can use `/cue-preview` or `/cue-last`).
-   - *Safety Pause:* Pause and ask before executing **live** irreversible or high-blast-radius destructive actions (e.g., dropping production data, deleting user/repo data, force-pushing — routine regenerable cleans like `./dist` are fine), or when a critical target environment is missing. Do not add unnecessary safety warnings on normal design, coding, or planning work once requirements are clear.
-2. **`/cue preview <your prompt>` (or `/cue-preview <your prompt>`, `cue: preview <your prompt>`):**
-   - Structure the current draft using Cue's framework (`Goal`, `Context`, `Criteria`, `Output`) and run the same **Placeholder & Gap Check**: if any required detail is missing or unclear, ask the user concise questions in one turn first (using your host agent's native question presentation).
-   - Once answered (or immediately if everything required is clear), output ONLY the completed prompt inside a single fenced markdown block **without executing it**, followed by one line: `Reply "go" to execute, or edit/copy above.` Reference environment variable names (e.g., `$API_KEY`) instead of literal values.
+1. **`/cue <prompt>`, `<prompt> /cue`, or `cue: <prompt>` (Default — Refine, Clarify, & Run):**
+   - Case-insensitive standalone token; ignore duplicate `/cue` tokens. If sent bare (`/cue` with no text), refine and re-run the immediately preceding user request (or ask what to refine if none exists).
+   - Run **Compile & Gap Check**, then execute immediately and return the finished deliverable directly without repeating the compiled prompt (users can inspect it via `/cue-preview` or `/cue-last`).
+   - *Safety Pause:* Pause and ask before executing **live** irreversible or high-blast-radius destructive actions (dropping production data, deleting user/repo data, force-pushing; routine regenerable cleans like `./dist` are fine) or when a critical target environment is missing. Skip unnecessary safety warnings on normal coding, design, or planning work.
+2. **`/cue preview <prompt>` (or `/cue-preview`, `cue: preview`):**
+   - Run **Compile & Gap Check**, then output ONLY the completed prompt inside a single fenced `markdown` block **without executing it**, followed by: `Reply "go" to execute, or edit/copy above.`
 3. **`/cue last` (or `/cue-last`, `cue: last`):**
-   - Print ONLY the exact refined prompt (`Goal`, `Context`, `Criteria`, `Output`) that was used on the previous `/cue` turn inside a single fenced markdown block, with no extra commentary and no clarifying questions. If no prior `/cue` turn exists, briefly say there is no previous refined prompt to show.
+   - Output ONLY the exact refined prompt used on the previous `/cue` turn inside a single fenced `markdown` block, with no commentary or questions (or briefly note if no prior `/cue` turn exists).
 
 ## Cue Compiler Invariants (Mirrored from `cue-compiler.js`)
 
-1. **100% Verbatim Preservation:** Never drop, blur, alter, or paraphrase exact quotes, code snippets, URLs, file paths, numbers, dates, error codes, brand names, or constraints from the user's draft. Always reference environment variable names (e.g., `$API_KEY`) instead of literal values, and never request live credentials. Keep the user's full problem and stack scope intact.
-2. **Conversation History Isolation (Latest-Wins):** Ignore prior chat turns completely unless the draft explicitly refers back to them (e.g., `"fix that bug"`, `"continue from above"`, `"make it better"`). When prior turns *are* referenced and a decision was reversed in chat, use the latest decision. Do not scan or crawl workspace files just to refine the prompt.
-3. **Zero Fabrication (Scoped):** Never invent user-specific facts (metrics, SLAs, percentages, company names, or stack choices). Ask the user for missing required specifics per the Placeholder & Gap Check instead of guessing or leaving unfilled brackets behind. State sensible technical defaults explicitly and use general domain knowledge freely.
-4. **Production-Grade Engineering Rigor (Zero Lazy Shortcuts):**
-   - **Reliability & Edge Cases:** Explicitly handle concurrency/race conditions, atomic transactions, idempotency, retries, malformed inputs (dead-letter/skip without aborting batch runs), lock/timeout guards, and error codes.
-   - **Scale & Completeness:** Include pagination/field projection (`select`), O(1) streaming/batching, required database indexes, worker/tenant isolation (never disable parallelism or rely only on app-layer checks as a shortcut), and concrete rollback/verification steps.
-   - **Writing & Docs:** Lead with the executive decision or breaking-change deadline up front, stay blameless and concrete, include before/after examples and edge cases, and match audience register (skip fake `"10x engineer"` personas and `"think step-by-step"` boilerplate; scale minimally for trivial lookups like arithmetic; if the draft has contradictory limits, honor the hard numeric cap and note the trade-off; include module/file ownership and non-goals for subagent delegation).
-5. **Zero Filler, Never Truncated:** Skip conversational preamble (*"Sure! Here's..."*), but **never** sacrifice production completeness, supporting SQL/schema/index notes, or edge-case handling for brevity.
+1. **100% Verbatim Preservation:** Never drop, blur, alter, or paraphrase exact quotes, code snippets, URLs, file paths, numbers, dates, error codes, brand names, or constraints from the draft. Always reference environment variable names (e.g., `$API_KEY`) instead of literal values, and never request live credentials. Keep the full problem and stack scope intact.
+2. **Conversation History Isolation (Latest-Wins):** Ignore prior chat turns unless the draft explicitly refers back to them (`"fix that bug"`, `"continue from above"`, `"make it better"`). When referenced and a decision was reversed in chat, use the latest decision. Do not scan or crawl workspace files just to refine the prompt.
+3. **Zero Fabrication (Scoped):** Never invent user-specific facts (metrics, SLAs, percentages, company names, or stack choices). Ask via the Gap Check instead of guessing or leaving unfilled brackets. State sensible technical defaults explicitly and use general domain knowledge freely.
+4. **Domain-Scoped Rigor (Zero Lazy Shortcuts):**
+   - **Backend & Data Systems:** Handle concurrency/race conditions, atomic transactions, idempotency, retries, malformed inputs (dead-letter/skip without aborting batches), lock/timeout guards, error codes, pagination/field projection (`select`), O(1) streaming/batching, required database indexes, worker/tenant isolation (never disable parallelism or rely only on app-layer checks), and concrete rollback/verification steps.
+   - **Writing & Docs:** Lead with the executive decision or breaking-change deadline up front, stay blameless and concrete, include before/after examples and edge cases, and match audience register (skip fake `"10x engineer"` personas and `"think step-by-step"` boilerplate; scale minimally for trivial lookups; if limits conflict, honor the hard numeric cap and note the trade-off; include module/file ownership and non-goals for subagent delegation).
+5. **Zero Filler, Never Truncated:** Skip conversational preamble (*"Sure! Here's..."*), and never sacrifice production completeness, supporting SQL/schema/index notes, or edge-case handling for brevity.
 
 ## Progressive References (Load Only When Needed)
 
