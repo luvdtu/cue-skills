@@ -1,6 +1,6 @@
 # Cue — Calibration Examples
 
-These examples show the internal 4-part specification Cue compiles from a rough draft + current chat memory (also what `/cue last` displays when requested). In normal `/cue` runs, Cue executes directly from this spec without printing it.
+These examples show the refined specification Cue compiles using its research-backed prompting framework from a rough draft + current chat memory (also what `/cue last` displays when requested). In normal `/cue` runs, Cue executes directly from this spec without printing it.
 
 ---
 
@@ -9,7 +9,7 @@ These examples show the internal 4-part specification Cue compiles from a rough 
 **User types:**
 `/cue help me plan a webhook retry system for our billing service`
 
-**Internal 4-Part Spec (shown only if user later runs `/cue last`; `Context` omitted since no prior chat context exists):**
+**Compiled Prompt (shown only if user later runs `/cue last`; `Context` omitted since no prior chat context exists):**
 ```markdown
 Goal:
 Design a production-ready webhook delivery and retry architecture for a billing service.
@@ -34,7 +34,7 @@ User already decided: 6-person backend team, moving cron jobs from Vercel (60s t
 **User types:**
 `write a short engineering RFC for this migration, keep it crisp /cue`
 
-**Internal 4-Part Spec (shown only on `/cue last`):**
+**Compiled Prompt (shown only on `/cue last`):**
 ```markdown
 Goal:
 Draft a concise engineering RFC proposing the migration of scheduled jobs from Vercel Cron to Cloudflare Workers Cron Triggers.
@@ -60,7 +60,7 @@ Return only the finished markdown RFC ready to paste into Notion or GitHub.
 **User types:**
 `/cue our v1 API is GET /v1/events?offset=20&limit=50 and we are switching to cursor pagination GET /v2/events?cursor=eyJ...&limit=50 with v1 sunset on March 1 2027, write the customer migration guide`
 
-**Internal 4-Part Spec (100% of concrete details preserved verbatim):**
+**Compiled Prompt (100% of concrete details preserved verbatim):**
 ```markdown
 Goal:
 Write a customer-facing API migration guide for moving from v1 offset pagination to v2 cursor pagination before the March 1, 2027 sunset.
@@ -86,7 +86,7 @@ Return only the publishable markdown migration guide with no meta-commentary pre
 **User types:**
 `/cue build auth for my app`
 
-**Step 1 — Internal 4-Part Check (detects missing required fields):**
+**Step 1 — Framework Gap Check (detects missing required fields):**
 - `Context` is missing the tech stack / database.
 - `Criteria` is missing the required sign-in methods (e.g., email/password, OAuth, SSO).
 
@@ -97,7 +97,7 @@ Return only the publishable markdown migration guide with no meta-commentary pre
 **User replies:**
 `Next.js App Router + Supabase, Google OAuth only`
 
-**Step 3 — Completed 4-Part Spec (executed immediately; shown only if user later runs `/cue last`):**
+**Step 3 — Completed Prompt (executed immediately; shown only if user later runs `/cue last`):**
 ```markdown
 Goal:
 Implement Google OAuth authentication for a Next.js App Router application backed by Supabase.

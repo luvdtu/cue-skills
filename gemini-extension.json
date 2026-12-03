@@ -1,7 +1,7 @@
 {
   "name": "cue",
   "version": "1.0.0",
-  "description": "Prompt optimizer and prompt enhancer for Gemini CLI and coding agents. Type /cue with any rough prompt to refine it using Cue's 4-part prompt engineering structure and get cleaner turn-one results.",
+  "description": "Research-backed prompt optimizer and enhancer for Gemini CLI and coding agents. Type /cue with any rough prompt to turn it into clear instructions, catch missing details up front, and get better results on the first try.",
   "author": "Luv Kanodia",
   "homepage": "https://cueprompt.in",
   "repository": "https://github.com/luvdtu/cue-skills",

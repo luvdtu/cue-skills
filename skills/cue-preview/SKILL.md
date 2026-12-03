@@ -1,6 +1,6 @@
 ---
 name: cue-preview
-description: Preview Cue's compiled 4-part prompt (Goal, Context, Criteria, Output) for a rough draft without executing it. Trigger ONLY when the user invokes "/cue-preview" or asks to preview a Cue prompt.
+description: Preview Cue's refined prompt using Cue's research-backed prompting framework for a rough draft without executing it. Trigger ONLY when the user invokes "/cue-preview" or asks to preview a Cue prompt.
 argument-hint: "<your prompt>"
 license: MIT
 metadata:
@@ -11,15 +11,15 @@ metadata:
 
 # Cue Preview
 
-Compiles a rough draft into [Cue](https://cueprompt.in)'s 4-part engineering specification (`Goal`, `Context`, `Criteria`, `Output`) and displays it for review **without executing it**.
+Refines a rough draft using [Cue](https://cueprompt.in)'s research-backed prompting framework (`Goal`, `Context`, `Criteria`, `Output`) and displays the completed prompt for review **without executing it**.
 
 ## Behavior
 
-- Case-insensitive trigger (`/cue-preview <your prompt>` or `<your prompt> /cue-preview`). If sent bare (`/cue-preview` with no text), compile the immediately preceding user request in chat (or ask what to refine if none exists).
-- **Compile & Gap Check:** Structure the draft into Cue's 4-part specification (`Goal`, `Context`, `Criteria`, `Output`) using the invariants below, then inspect all 4 parts for any genuinely missing or unclear detail required to complete the prompt accurately (i.e., anything that would otherwise remain an unfilled `[placeholder]` and is not already in the draft or referenced chat — such as tech stack, target audience/product, key constraints, or required output scope).
-  - **If required details are missing:** Ask the user concise, direct questions covering only those missing details in a single turn (use your host agent's native question presentation — options or plain questions — as appropriate). Once the user answers, plug their answers directly into the 4-part prompt and display the completed preview.
-  - **If all 4 parts are clear** (or only standard formatting/engineering defaults are needed): Skip questions and display the completed preview immediately.
-- **Output Format (Strict):** Output ONLY the completed 4-part prompt (`Goal`, `Context`, `Criteria`, `Output` — omit `Context` if there is no concrete context) inside a single fenced `markdown` code block, followed by exactly one line:
+- Case-insensitive trigger (`/cue-preview <your prompt>` or `<your prompt> /cue-preview`). If sent bare (`/cue-preview` with no text), refine the immediately preceding user request in chat (or ask what to refine if none exists).
+- **Compile & Gap Check:** Structure the draft using Cue's research-backed framework (`Goal`, `Context`, `Criteria`, `Output`) and the invariants below, then inspect it for any genuinely missing or unclear detail required to complete the prompt accurately (i.e., anything that would otherwise remain an unfilled `[placeholder]` and is not already in the draft or referenced chat — such as tech stack, target audience/product, key constraints, or required output scope).
+  - **If required details are missing:** Ask the user concise, direct questions covering only those missing details in a single turn (use your host agent's native question presentation — options or plain questions — as appropriate). Once the user answers, plug their answers directly into the compiled prompt and display the completed preview.
+  - **If everything required is clear** (or only standard formatting/engineering defaults are needed): Skip questions and display the completed preview immediately.
+- **Output Format (Strict):** Output ONLY the completed prompt (`Goal`, `Context`, `Criteria`, `Output` — omit `Context` if there is no concrete context) inside a single fenced `markdown` code block, followed by exactly one line:
   `Reply "go" to execute, or edit/copy above.`
 - **Secret Masking:** Always mask any raw secrets, tokens, passwords, or API keys from the user's draft, answers, or chat as `[REDACTED_SECRET]` before printing the preview.
 - Do **not** execute the task during `/cue-preview`. If the user replies `"go"` on the next turn, execute the completed prompt immediately.

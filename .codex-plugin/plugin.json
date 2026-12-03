@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cue",
   "version": "1.0.0",
-  "description": "Prompt optimizer and prompt enhancer for OpenAI Codex. Type /cue with any rough prompt to refine it using Cue's 4-part prompt engineering structure and execute directly in one turn.",
+  "description": "Research-backed prompt optimizer and enhancer for OpenAI Codex. Type /cue with any rough prompt to turn it into clear instructions, catch missing details up front, and get sharper results on the first try.",
   "author": {
     "name": "Luv Kanodia",
     "url": "https://cueprompt.in"

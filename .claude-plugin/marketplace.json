@@ -12,7 +12,7 @@
     {
       "name": "cue",
       "source": "./",
-      "description": "Prompt optimizer and prompt enhancer for coding agents. Type /cue with any messy prompt to refine it with Cue's 4-part prompt engineering structure and execute directly in one turn.",
+      "description": "Research-backed prompt optimizer and enhancer for coding agents. Type /cue with any rough prompt to turn it into clear instructions, catch missing details up front, and get better results on the first try.",
       "version": "1.0.0",
       "author": {
         "name": "Luv Kanodia",

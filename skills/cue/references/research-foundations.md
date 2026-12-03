@@ -1,4 +1,4 @@
-# Research Foundations Behind Cue's 4-Part Specification
+# Research Foundations Behind Cue's Prompting Framework
 
 1. **Multi-Turn Degradation (Laban et al., Microsoft Research & Salesforce Research, 2025 — *"LLMs Get Lost in Multi-Turn Conversation"*):**
    - Evaluated 15 frontier models across 200,000+ simulated conversations.
