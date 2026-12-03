@@ -78,3 +78,39 @@ Criteria:
 Output:
 Return only the publishable markdown migration guide with no meta-commentary preamble.
 ```
+
+---
+
+## Example 4: Missing Required Details -> Placeholder & Gap Check -> Execute
+
+**User types:**
+`/cue build auth for my app`
+
+**Step 1 — Internal 4-Part Check (detects missing required fields):**
+- `Context` is missing the tech stack / database.
+- `Criteria` is missing the required sign-in methods (e.g., email/password, OAuth, SSO).
+
+**Step 2 — Agent asks concisely in one turn (using native options or plain text):**
+1. What is your tech stack and database?
+2. Which sign-in methods do you need (e.g., Google OAuth, email/password, magic link)?
+
+**User replies:**
+`Next.js App Router + Supabase, Google OAuth only`
+
+**Step 3 — Completed 4-Part Spec (executed immediately; shown only if user later runs `/cue last`):**
+```markdown
+Goal:
+Implement Google OAuth authentication for a Next.js App Router application backed by Supabase.
+
+Context:
+- Stack: Next.js App Router + Supabase.
+- Sign-in method: Google OAuth only.
+
+Criteria:
+- Handle OAuth callback exchange, secure HTTP-only session cookies, and server-side route protection cleanly.
+- Include error handling for cancelled/failed OAuth callbacks and explicit sign-out cleanup.
+- Provide exact environment variables, callback URL configuration, and verification steps.
+
+Output:
+Deliver the complete auth implementation files, middleware/route protection, and setup steps directly.
+```

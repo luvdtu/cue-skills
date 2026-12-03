@@ -43,9 +43,9 @@ git clone https://github.com/luvdtu/cue-skills ~/.cursor/plugins/local/cue
 
 | Command | What It Does |
 | :--- | :--- |
-| **`/cue <prompt>`** or **`<prompt> /cue`** | Structures your prompt using Cue's 4-part compiler logic and **delivers the finished result directly in one turn**. |
-| **`/cue-preview <prompt>`** *(or `/cue preview <prompt>`)* | Outputs **only the optimized 4-part prompt** (with raw secrets masked as `[REDACTED_SECRET]`) without executing it, so you can review, edit, or copy it first. |
-| **`/cue-last`** *(or `/cue last`)* | Prints the 4-part refined prompt used on your previous `/cue` turn (with raw secrets masked as `[REDACTED_SECRET]`). |
+| **`/cue <prompt>`** or **`<prompt> /cue`** | Structures your prompt into Cue's 4-part spec (`Goal`, `Context`, `Criteria`, `Output`), asks concisely only if a required detail is missing, and **executes directly to deliver the finished result**. |
+| **`/cue-preview <prompt>`** *(or `/cue preview <prompt>`)* | Structures your current draft into Cue's 4-part spec, asks concisely if any required detail is missing, and outputs **only the completed 4-part prompt** (with raw secrets masked as `[REDACTED_SECRET]`) without executing it. |
+| **`/cue-last`** *(or `/cue last`)* | Prints **only** the exact 4-part refined prompt used on your previous `/cue` turn (no questions, no commentary, raw secrets masked as `[REDACTED_SECRET]`). |
 
 *(In agents without slash commands, prefix with `cue:`, `cue: preview`, or `cue: last`.)*
 
@@ -59,7 +59,7 @@ Ported directly from Cue's production compiler (`cue-compiler.js`):
 2. **Conversation History Isolation (Latest-Wins):** Ignores prior chat turns on standalone prompts; pulls only referenced prior turns (using the latest decision if you changed direction) with **zero workspace crawling** during refinement.
 3. **Front-Load `Goal`, End-Load `Output`:** Built around the *Lost in the Middle* U-shaped transformer attention curve (Liu et al., Stanford / TACL 2024).
 4. **Zero Fake Expert Personas:** Strips `"Act as a world-class 10x engineer"` fluff on coding, math, and analytical tasks (Zheng et al., EMNLP 2024).
-5. **Turn-One Specification Discipline:** Reduces the ~39% multi-turn accuracy drop from underspecified first turns (Laban et al., 2025).
+5. **Placeholder & Gap Check (Clarify Before Running):** Inspects the 4-part spec for genuinely missing required details (like tech stack or target audience) before executing, asks concisely in one turn via the host agent, and executes immediately once answered — eliminating the ~39% multi-turn accuracy drop from underspecified first turns (Laban et al., 2025).
 6. **Reasoning-Native & Safe:** Skips redundant `"think step-by-step"` boilerplate, pauses before live irreversible destructive actions (like `DROP TABLE` or `git push --force`), and masks raw secrets in `/cue last`.
 
 ---
