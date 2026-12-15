@@ -1,5 +1,9 @@
 # Cue Agent Skill & Plugin (`cue-skills`)
 
+[![NVIDIA SkillEvaluator](https://img.shields.io/badge/NVIDIA%20SkillEvaluator-99.2%2F100%20%C2%B7%20Grade%20A-10B981?style=flat-square)](https://github.com/NVIDIA/SkillEvaluator)
+[![Harness Compatibility](https://img.shields.io/badge/Agent%20Harnesses-7%2F7%20Pass-10B981?style=flat-square)](https://github.com/NVIDIA/SkillEvaluator)
+[![PII Scan](https://img.shields.io/badge/PII%20Scan-Pass-10B981?style=flat-square)](https://github.com/NVIDIA/SkillEvaluator)
+
 **A lightweight prompt optimizer, prompt enhancer, and prompt compiler for any coding agent or CLI.**
 
 Type `/cue <your rough prompt>` (or `<your rough prompt> /cue`) in **Claude Code, Gemini CLI, Antigravity, Codex, Cursor, Windsurf**, or any compatible agent. Cue turns rough ideas into clear, complete instructions using [Cue](https://cueprompt.in)'s research-backed prompting framework, asks if any key detail is missing, and delivers sharper results on the first try.

@@ -1,17 +1,28 @@
 ---
 name: cue
-description: Prompt compiler using Cue's research-backed prompting framework: turns rough drafts into clear, complete instructions, asks if key details are missing, and executes directly. Trigger ONLY on standalone "/cue" at start/end, "cue:" at start, "/cue preview", or "/cue last" (never in paths/URLs or mid-sentence prose).
-argument-hint: "<your prompt>"
+description: "Compiles rough prompts into clear, complete instructions and clarifies missing details. Use when the user writes standalone '/cue' or 'cue:'."
+argument-hint: "your prompt"
 license: MIT
 metadata:
   author: luvdtu
-  version: "1.0.0"
+  version: "1.0.1"
   homepage: "https://cueprompt.in"
+  tags:
+    - prompting
+    - prompt-compiler
+    - productivity
+    - workflow
 ---
 
 # Cue
 
-Direct Agent Skill port of [Cue](https://cueprompt.in)'s research-backed prompt compiler (`cue-compiler.js`): turns rough drafts into clear, complete instructions, checks for missing required details, and delivers sharper results directly.
+## Purpose
+
+Direct Agent Skill port of [Cue](https://cueprompt.in)'s research-backed prompt compiler (`cue-compiler.js`): turns rough drafts into clear, complete instructions, checks for missing required details before the AI guesses wrong, and delivers sharper results on the first try.
+
+## Prerequisites
+
+- Works out of the box inside any skill-aware coding agent (Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Antigravity) with zero API keys or external dependencies.
 
 ## Compile & Gap Check (Shared by `/cue` and `/cue preview`)
 
@@ -31,6 +42,20 @@ Direct Agent Skill port of [Cue](https://cueprompt.in)'s research-backed prompt 
 3. **`/cue last` (or `/cue-last`, `cue: last`):**
    - Output ONLY the exact refined prompt used on the previous `/cue` turn inside a single fenced `markdown` block, with no commentary or questions (or briefly note if no prior `/cue` turn exists).
 
+## Examples
+
+```text
+/cue add rate limiting to our Next.js /api/compile route using sliding window per IP and user
+```
+
+```text
+/cue preview write a migration postmortem for our team after yesterday's 12-minute Postgres failover
+```
+
+```text
+/cue last
+```
+
 ## Cue Compiler Invariants (Mirrored from `cue-compiler.js`)
 
 1. **100% Verbatim Preservation:** Never drop, blur, alter, or paraphrase exact quotes, code snippets, URLs, file paths, numbers, dates, error codes, brand names, or constraints from the draft. Always reference environment variable names (e.g., `$API_KEY`) instead of literal values, and never request live credentials. Keep the full problem and stack scope intact.
@@ -40,6 +65,20 @@ Direct Agent Skill port of [Cue](https://cueprompt.in)'s research-backed prompt 
    - **Backend & Data Systems:** Handle concurrency/race conditions, atomic transactions, idempotency, retries, malformed inputs (dead-letter/skip without aborting batches), lock/timeout guards, error codes, pagination/field projection (`select`), O(1) streaming/batching, required database indexes, worker/tenant isolation (never disable parallelism or rely only on app-layer checks), and concrete rollback/verification steps.
    - **Writing & Docs:** Lead with the executive decision or breaking-change deadline up front, stay blameless and concrete, include before/after examples and edge cases, and match audience register (skip fake `"10x engineer"` personas and `"think step-by-step"` boilerplate; scale minimally for trivial lookups; if limits conflict, honor the hard numeric cap and note the trade-off; include module/file ownership and non-goals for subagent delegation).
 5. **Zero Filler, Never Truncated:** Skip conversational preamble (*"Sure! Here's..."*), and never sacrifice production completeness, supporting SQL/schema/index notes, or edge-case handling for brevity.
+
+## Limitations
+
+- Guide-only prompt compiler: refines instructions for the active agent session and does not execute external APIs or modify files on its own outside the host agent's tool loop.
+- Does not crawl the entire repository during compilation; reference specific paths or prior turns explicitly if needed.
+
+## Troubleshooting
+
+- **Error:** Skill does not trigger when typing `/cue` inside a URL or prose sentence.
+  **Cause:** Intentional guard prevents false triggers on paths like `/cue/docs`.
+  **Solution:** Place `/cue` standalone at the start or end of your message, or start with `cue:`.
+- **Error:** Agent asks clarifying questions instead of executing immediately.
+  **Cause:** The Gap Check detected missing required details that would otherwise require guessing.
+  **Solution:** Answer the brief questions in one reply and Cue will plug them in and execute right away.
 
 ## Progressive References (Load Only When Needed)
 

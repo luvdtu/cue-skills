@@ -1,6 +1,6 @@
 {
   "name": "cue",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Research-backed prompt optimizer and enhancer for Cursor. Type /cue with any rough prompt to turn it into clear instructions, catch missing details up front, and get sharper results on the first try.",
   "author": {
     "name": "Luv Kanodia",
