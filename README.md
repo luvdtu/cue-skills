@@ -3,10 +3,28 @@
 [![NVIDIA SkillEvaluator](https://img.shields.io/badge/NVIDIA%20SkillEvaluator-99.2%2F100%20%C2%B7%20Grade%20A-10B981?style=flat-square)](https://github.com/NVIDIA/SkillEvaluator)
 [![Harness Compatibility](https://img.shields.io/badge/Agent%20Harnesses-7%2F7%20Pass-10B981?style=flat-square)](https://github.com/NVIDIA/SkillEvaluator)
 [![PII Scan](https://img.shields.io/badge/PII%20Scan-Pass-10B981?style=flat-square)](https://github.com/NVIDIA/SkillEvaluator)
+[![skills.sh](https://img.shields.io/badge/skills.sh-luvdtu%2Fcue--skills-0F172A?style=flat-square)](https://skills.sh/luvdtu/cue-skills)
+[![License: MIT](https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square)](./LICENSE)
 
 **A lightweight prompt optimizer, prompt enhancer, and prompt compiler for any coding agent or CLI.**
 
 Type `/cue <your rough prompt>` (or `<your rough prompt> /cue`) in **Claude Code, Gemini CLI, Antigravity, Codex, Cursor, Windsurf**, or any compatible agent. Cue turns rough ideas into clear, complete instructions using [Cue](https://cueprompt.in)'s research-backed prompting framework, asks if any key detail is missing, and delivers sharper results on the first try.
+
+![Cue /cue-preview terminal demo](./assets/demo.gif)
+
+---
+
+## Why `/cue` Instead of Giant Roleplay Skills?
+
+NVIDIA's [SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) benchmarks showed bloated, roleplay-heavy agent skills inflate token burn by **+120.3%** and often score worse than running no skill at all. `luvdtu/cue-skills` (`v1.0.1`) scored **99.2 / 100 (Grade A+)** — **100 Correctness, 100 Reliability, 100 Efficiency** across **7/7 coding agents** *(the only 0.8-point deduction was a static lint note: `"Skill name very short: cue"`).*
+
+| Metric | Giant Roleplay Skill | `luvdtu/cue-skills` (`/cue`) |
+| :--- | :--- | :--- |
+| **NVIDIA SkillEvaluator** | High bloat & overlap penalties | **99.2 / 100 (Grade A+)** |
+| **Token Trajectory** | Up to **+120.3%** token inflation | **100 / 100 Efficiency** (explicit `/cue` trigger only) |
+| **Fake Expert Personas** | Paragraphs of `"10x engineer"` fluff | **Zero** theatrical roleplay |
+| **Missing Details** | Guesses silently and touches wrong files | **1-round Gap Check** before executing |
+| **Paths, Code & Errors** | Frequently paraphrased or dropped | **100% Verbatim Preservation** |
 
 ---
 
@@ -70,7 +88,7 @@ Ported directly from Cue's production compiler (`cue-compiler.js`):
 
 ## Examples (`/cue preview`)
 
-### 1. Messy 7-Word Planning Prompt -> Production Spec
+### 1. Rough Planning Prompt -> Production Spec
 **You type:**
 ```text
 /cue preview plan a webhook retry system for billing
@@ -121,7 +139,7 @@ Return only the publishable markdown migration guide with no meta-commentary pre
 
 ## Want Cue in Browser AI Chats Too?
 
-`cue-skills` covers your terminal and IDE. For **ChatGPT, Claude, Gemini, Perplexity, DeepSeek**, and 30+ other web AI interfaces, get the free Chrome extension at **[cueprompt.in](https://cueprompt.in)**.
+`cue-skills` covers your terminal and IDE. For **ChatGPT, Claude, Gemini, Perplexity, DeepSeek**, and 10 more native AI websites (zero API keys, 10 free weekly boosts), get the free Chrome extension at **[cueprompt.in](https://cueprompt.in)**.
 
 ---
 
