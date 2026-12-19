@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "cue",
-      "description": "Prompt optimizer and prompt enhancer for OpenAI Codex. Type /cue with any rough prompt to get cleaner, sharper results on turn one.",
+      "description": "Prompt optimizer and prompt enhancer for OpenAI Codex. Type $cue (or cue:) with any rough prompt to get cleaner, sharper results on turn one.",
       "source": {
         "source": "local",
         "path": "./"

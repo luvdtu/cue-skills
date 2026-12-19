@@ -1,11 +1,11 @@
 ---
 name: cue
-description: "Compiles rough prompts into clear, complete instructions and clarifies missing details. Use when the user writes standalone '/cue' or 'cue:'."
+description: "Compiles rough prompts into clear, complete instructions and clarifies missing details. Use when the user writes standalone '/cue', '$cue', or 'cue:'."
 argument-hint: "your prompt"
 license: MIT
 metadata:
   author: luvdtu
-  version: "1.0.1"
+  version: "1.0.2"
   homepage: "https://cueprompt.in"
   tags:
     - prompting
@@ -26,21 +26,22 @@ Direct Agent Skill port of [Cue](https://cueprompt.in)'s research-backed prompt 
 
 ## Compile & Gap Check (Shared by `/cue` and `/cue preview`)
 
-1. **Apply Cue's Framework:** Structure the draft into `Goal`, `Context` (omit if none applies), `Criteria`, and `Output` following the invariants below.
-2. **Gap Check (Clarify Before Running):** Inspect for genuinely missing or unclear details required to fulfill the request accurately (anything that would remain an unfilled `[placeholder]` not already in the draft or referenced chat, such as tech stack, target audience/product, key constraints, or output scope).
+1. **Quick Root Context Check (Zero Repo Crawl):** Before asking stack or convention questions, check obvious top-level project files if present (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `tsconfig.json`, `AGENTS.md`, `CLAUDE.md`) to infer the tech stack and existing project rules. Respect existing `AGENTS.md` / `CLAUDE.md` rules without overriding them, and never recursively crawl the repository during refinement.
+2. **Apply Cue's Framework:** Structure the draft into `Goal`, `Context` (omit if none applies), `Criteria`, and `Output` following the invariants below.
+3. **Gap Check (Clarify Before Running):** Inspect for genuinely missing or unclear details required to fulfill the request accurately (anything that would remain an unfilled `[placeholder]` not already in the draft, top-level project files, or referenced chat, such as target audience/product, key constraints, or output scope).
    - **If required details are missing:** Do **not** guess or execute yet. Ask concise, direct questions covering only those missing details in a single turn (using the host agent's native question UI or plain questions). Once answered, plug the answers into the compiled prompt and proceed immediately.
-   - **If everything required is clear** (or only standard defaults are needed): Skip questions and proceed immediately in the same turn.
+   - **If everything required is clear** (or only clearly labeled defaults are needed): Skip questions and proceed immediately in the same turn.
 
 ## Commands
 
-1. **`/cue <prompt>`, `<prompt> /cue`, or `cue: <prompt>` (Default — Refine, Clarify, & Run):**
-   - Case-insensitive standalone token; ignore duplicate `/cue` tokens. If sent bare (`/cue` with no text), refine and re-run the immediately preceding user request (or ask what to refine if none exists).
-   - Run **Compile & Gap Check**, then execute immediately and return the finished deliverable directly without repeating the compiled prompt (users can inspect it via `/cue-preview` or `/cue-last`).
+1. **`/cue <prompt>`, `<prompt> /cue`, `$cue <prompt>` (Codex), or `cue: <prompt>` (Default — Refine, Clarify, & Run):**
+   - Case-insensitive standalone token; ignore duplicate tokens. If sent bare (`/cue` or `$cue` with no text), refine and re-run the immediately preceding user request (or ask what to refine if none exists).
+   - Run **Compile & Gap Check**, then execute immediately and return the finished deliverable directly without repeating the compiled prompt (use `/cue-preview` for an exact pre-run copy, or `/cue-last` to inspect after).
    - *Safety Pause:* Pause and ask before executing **live** irreversible or high-blast-radius destructive actions (dropping production data, deleting user/repo data, force-pushing; routine regenerable cleans like `./dist` are fine) or when a critical target environment is missing. Skip unnecessary safety warnings on normal coding, design, or planning work.
-2. **`/cue preview <prompt>` (or `/cue-preview`, `cue: preview`):**
+2. **`/cue preview <prompt>` (or `/cue-preview`, `$cue-preview`, `cue: preview`):**
    - Run **Compile & Gap Check**, then output ONLY the completed prompt inside a single fenced `markdown` block **without executing it**, followed by: `Reply "go" to execute, or edit/copy above.`
-3. **`/cue last` (or `/cue-last`, `cue: last`):**
-   - Output ONLY the exact refined prompt used on the previous `/cue` turn inside a single fenced `markdown` block, with no commentary or questions (or briefly note if no prior `/cue` turn exists).
+3. **`/cue last` (or `/cue-last`, `$cue-last`, `cue: last`):**
+   - Output ONLY the refined prompt from the previous `/cue` turn inside a single fenced `markdown` block, with no commentary or questions (prints the exact prompt verbatim if preceded by `/cue-preview` -> `"go"`, or reconstructs from active session context after a direct `/cue` turn).
 
 ## Examples
 
@@ -58,18 +59,21 @@ Direct Agent Skill port of [Cue](https://cueprompt.in)'s research-backed prompt 
 
 ## Cue Compiler Invariants (Mirrored from `cue-compiler.js`)
 
-1. **100% Verbatim Preservation:** Never drop, blur, alter, or paraphrase exact quotes, code snippets, URLs, file paths, numbers, dates, error codes, brand names, or constraints from the draft. Always reference environment variable names (e.g., `$API_KEY`) instead of literal values, and never request live credentials. Keep the full problem and stack scope intact.
-2. **Conversation History Isolation (Latest-Wins):** Ignore prior chat turns unless the draft explicitly refers back to them (`"fix that bug"`, `"continue from above"`, `"make it better"`). When referenced and a decision was reversed in chat, use the latest decision. Do not scan or crawl workspace files just to refine the prompt.
-3. **Zero Fabrication (Scoped):** Never invent user-specific facts (metrics, SLAs, percentages, company names, or stack choices). Ask via the Gap Check instead of guessing or leaving unfilled brackets. State sensible technical defaults explicitly and use general domain knowledge freely.
-4. **Domain-Scoped Rigor (Zero Lazy Shortcuts):**
-   - **Backend & Data Systems:** Handle concurrency/race conditions, atomic transactions, idempotency, retries, malformed inputs (dead-letter/skip without aborting batches), lock/timeout guards, error codes, pagination/field projection (`select`), O(1) streaming/batching, required database indexes, worker/tenant isolation (never disable parallelism or rely only on app-layer checks), and concrete rollback/verification steps.
+1. **100% Verbatim Preservation & Secret Masking:** Never drop, blur, alter, or paraphrase exact quotes, code snippets, URLs, file paths, numbers, dates, error codes, brand names, or constraints from the draft. Reference environment variable names (e.g., `$API_KEY`) instead of literal values, mask any raw secret pasted in the draft as `[REDACTED_SECRET]`, and never request live credentials.
+2. **Conversation History Isolation (Latest-Wins):** Ignore prior chat turns unless the draft explicitly refers back to them (`"fix that bug"`, `"continue from above"`, `"make it better"`). When referenced and a decision was reversed in chat, use the latest decision. Read only top-level repo manifests/instruction files for stack context; do not recursively crawl the workspace during refinement.
+3. **Zero Fabrication (Requirements vs. Suggested Defaults):** Never invent user-specific facts (metrics, SLAs, percentages, company names, or stack choices)—ask via the Gap Check instead. When proposing a sensible technical default the user did not specify (e.g., a retry window or timeout), label it explicitly as `(suggested default)` so it is never confused with a hard user requirement.
+4. **Blast-Radius Rigor & Dev Guardrails:**
+   - **Small fix / single-file edit:** Keep the compiled spec tight (3–5 lines: root cause, target file, non-goal scope boundary, and verification check). Zero architecture boilerplate.
+   - **Feature / refactor:** Include scope/non-goals (do not refactor unrelated files or add unrequested dependencies), edge cases, and a concrete verification step (existing test suite, typecheck, or build command).
+   - **Backend & Data Systems (scale to task blast radius):** Apply only the items relevant to the change—concurrency/race conditions, atomic transactions, idempotency, retries, malformed inputs (dead-letter/skip without aborting batches), lock/timeout guards, error codes, pagination/field projection (`select`), O(1) streaming/batching, required database indexes, worker/tenant isolation, and concrete rollback/verification steps.
    - **Writing & Docs:** Lead with the executive decision or breaking-change deadline up front, stay blameless and concrete, include before/after examples and edge cases, and match audience register (skip fake `"10x engineer"` personas and `"think step-by-step"` boilerplate; scale minimally for trivial lookups; if limits conflict, honor the hard numeric cap and note the trade-off; include module/file ownership and non-goals for subagent delegation).
-5. **Zero Filler, Never Truncated:** Skip conversational preamble (*"Sure! Here's..."*), and never sacrifice production completeness, supporting SQL/schema/index notes, or edge-case handling for brevity.
+5. **Zero Filler, Never Truncated:** Skip conversational preamble (*"Sure! Here's..."*), and never sacrifice production completeness, verification steps, or edge-case handling for brevity.
 
 ## Limitations
 
 - Guide-only prompt compiler: refines instructions for the active agent session and does not execute external APIs or modify files on its own outside the host agent's tool loop.
-- Does not crawl the entire repository during compilation; reference specific paths or prior turns explicitly if needed.
+- Checks only top-level project manifests/instruction files during refinement; reference specific nested paths or prior turns explicitly if needed.
+- On OpenAI Codex, invoke via `$cue` (or `cue:`); on Claude Code, Gemini CLI, Cursor, and Windsurf, invoke via `/cue` (or `cue:`).
 
 ## Troubleshooting
 

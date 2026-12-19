@@ -1,11 +1,11 @@
 ---
 name: cue-preview
-description: "Previews Cue's refined prompt using Cue's research-backed prompting framework without executing it. Trigger ONLY on '/cue-preview' or when asked to preview a Cue prompt."
+description: "Previews Cue's refined prompt using Cue's research-backed prompting framework without executing it. Trigger ONLY on '/cue-preview', '$cue-preview', or when asked to preview a Cue prompt."
 argument-hint: "your prompt"
 license: MIT
 metadata:
   author: luvdtu
-  version: "1.0.1"
+  version: "1.0.2"
   homepage: "https://cueprompt.in"
   tags:
     - prompting
@@ -26,8 +26,9 @@ Refines a rough draft using [Cue](https://cueprompt.in)'s research-backed prompt
 
 ## Behavior
 
-- Case-insensitive trigger (`/cue-preview <prompt>` or `<prompt> /cue-preview`). If sent bare (`/cue-preview` with no text), refine the immediately preceding user request (or ask what to refine if none exists).
-- **Compile & Gap Check:** Structure the draft into `Goal`, `Context` (omit if none applies), `Criteria`, and `Output` following the invariants below, then check for genuinely missing required details (anything that would remain an unfilled `[placeholder]` not already in the draft or referenced chat, such as tech stack, audience/product, key constraints, or output scope).
+- Case-insensitive trigger (`/cue-preview <prompt>`, `<prompt> /cue-preview`, `$cue-preview <prompt>` on Codex, or `cue: preview <prompt>`). If sent bare with no text, refine the immediately preceding user request (or ask what to refine if none exists).
+- **Quick Root Context Check:** Before asking stack or convention questions, check obvious top-level project files if present (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `tsconfig.json`, `AGENTS.md`, `CLAUDE.md`) without recursively crawling the repository.
+- **Compile & Gap Check:** Structure the draft into `Goal`, `Context` (omit if none applies), `Criteria`, and `Output` following the invariants below, then check for genuinely missing required details (anything that would remain an unfilled `[placeholder]` not already in the draft, top-level project files, or referenced chat).
   - **If required details are missing:** Ask concise, direct questions covering only those missing details in one turn (using the host agent's native question UI or plain questions). Once answered, plug the answers in and display the completed preview.
   - **If everything required is clear** (or only standard defaults are needed): Display the completed preview immediately.
 - **Output Format (Strict):** Output ONLY the completed prompt inside a single fenced `markdown` block, followed by:
@@ -46,11 +47,12 @@ Refines a rough draft using [Cue](https://cueprompt.in)'s research-backed prompt
 
 ## Cue Compiler Invariants (Mirrored from `cue-compiler.js`)
 
-1. **100% Verbatim Preservation:** Never drop, blur, alter, or paraphrase exact quotes, code snippets, URLs, file paths, numbers, dates, error codes, brand names, or constraints. Always reference environment variable names (e.g., `$API_KEY`) instead of literal values, and never request live credentials. Keep the full problem and stack scope intact.
-2. **Conversation History Isolation (Latest-Wins):** Ignore prior chat turns unless the draft explicitly refers back to them (`"fix that bug"`, `"continue from above"`, `"make it better"`). When referenced and a decision was reversed in chat, use the latest decision. Do not scan or crawl workspace files just to refine the prompt.
-3. **Zero Fabrication (Scoped):** Never invent user-specific facts (metrics, SLAs, percentages, company names, or stack choices). Ask via the Gap Check instead of guessing or leaving unfilled brackets. State sensible technical defaults explicitly and use general domain knowledge freely.
-4. **Domain-Scoped Rigor (Zero Lazy Shortcuts):**
-   - **Backend & Data Systems:** Handle concurrency/race conditions, atomic transactions, idempotency, retries, malformed inputs (dead-letter/skip without aborting batches), lock/timeout guards, error codes, pagination/field projection (`select`), O(1) streaming/batching, required database indexes, worker/tenant isolation, and concrete rollback/verification steps.
+1. **100% Verbatim Preservation & Secret Masking:** Never drop, blur, alter, or paraphrase exact quotes, code snippets, URLs, file paths, numbers, dates, error codes, brand names, or constraints. Reference environment variable names (e.g., `$API_KEY`) instead of literal values, mask any raw secret pasted in the draft as `[REDACTED_SECRET]`, and never request live credentials.
+2. **Conversation History Isolation (Latest-Wins):** Ignore prior chat turns unless the draft explicitly refers back to them (`"fix that bug"`, `"continue from above"`, `"make it better"`). When referenced and a decision was reversed in chat, use the latest decision. Read only top-level repo manifests/instruction files for stack context; do not recursively crawl the workspace.
+3. **Zero Fabrication (Requirements vs. Suggested Defaults):** Never invent user-specific facts (metrics, SLAs, percentages, company names, or stack choices)—ask via the Gap Check instead. Label any proposed technical default explicitly as `(suggested default)`.
+4. **Blast-Radius Rigor & Dev Guardrails:**
+   - **Small fix / feature:** Scale to task size—include explicit scope/non-goals (no unrequested refactors or deps) and a concrete verification command (tests/typecheck/build).
+   - **Backend & Data Systems (when relevant to blast radius):** Handle concurrency/race conditions, atomic transactions, idempotency, retries, malformed inputs, lock/timeout guards, error codes, pagination/field projection (`select`), O(1) streaming/batching, required database indexes, worker/tenant isolation, and rollback/verification steps.
    - **Writing & Docs:** Lead with the executive decision or breaking-change deadline up front, stay blameless and concrete, include before/after examples and edge cases, and match audience register (skip fake `"10x engineer"` personas and `"think step-by-step"` boilerplate).
 5. **Zero Filler, Never Truncated:** Keep every section tight, concrete, and directly executable.
 

@@ -1,6 +1,6 @@
 {
   "name": "cue",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Research-backed prompt optimizer and enhancer for coding agents. Type /cue with any rough prompt to turn it into clear instructions, catch missing details up front, and get sharper results on the first try.",
   "author": {
     "name": "Luv Kanodia",

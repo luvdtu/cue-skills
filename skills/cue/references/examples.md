@@ -15,7 +15,7 @@ Goal:
 Design a production-ready webhook delivery and retry architecture for a billing service.
 
 Criteria:
-- Define exponential backoff with jitter, max retry window (e.g., 72 hours), and dead-letter handling so transient outages recover cleanly without thundering herds.
+- Define exponential backoff with jitter, a max retry window (suggested default: 72 hours — adjust to your SLA), and dead-letter handling so transient outages recover cleanly without thundering herds.
 - Enforce idempotency keys and HMAC signature verification so duplicate deliveries never double-process billing events.
 - Include concrete schema tables (`webhook_endpoints`, `webhook_deliveries`) and state transitions (`pending`, `succeeded`, `retrying`, `dead_letter`).
 - Keep the plan scannable and directly actionable without generic introductory fluff.
@@ -113,4 +113,28 @@ Criteria:
 
 Output:
 Deliver the complete auth implementation files, middleware/route protection, and setup steps directly.
+```
+
+---
+
+## Example 5: Small Bug Fix + Root Manifest Auto-Detection (Blast-Radius Scaling)
+
+**Repo root contains `package.json` (`next`, `vitest`, `typescript`). User types:**
+`/cue fix the off-by-one bug in src/lib/pagination.ts where page 2 repeats the last item of page 1`
+
+**Compiled Prompt (no redundant stack questions, minimal non-bloated spec, explicit scope + verification):**
+```markdown
+Goal:
+Fix the off-by-one pagination bug in `src/lib/pagination.ts` so page 2 starts immediately after the last item of page 1.
+
+Context:
+- Detected from `package.json`: TypeScript + Next.js + Vitest.
+- Target file: `src/lib/pagination.ts`.
+
+Criteria:
+- Fix the offset/slice calculation without refactoring unrelated files or changing the public function signature.
+- Add a focused unit test covering page 1 -> page 2 boundary items and empty/final page edges.
+
+Output:
+Apply the minimal patch, run the Vitest suite for pagination, and report the passing test output directly.
 ```

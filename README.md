@@ -1,14 +1,14 @@
 # Cue Agent Skill & Plugin (`cue-skills`)
 
-[![NVIDIA SkillEvaluator](https://img.shields.io/badge/NVIDIA%20SkillEvaluator-99.2%2F100%20%C2%B7%20Grade%20A-10B981?style=flat-square)](https://github.com/NVIDIA/SkillEvaluator)
-[![Harness Compatibility](https://img.shields.io/badge/Agent%20Harnesses-7%2F7%20Pass-10B981?style=flat-square)](https://github.com/NVIDIA/SkillEvaluator)
-[![PII Scan](https://img.shields.io/badge/PII%20Scan-Pass-10B981?style=flat-square)](https://github.com/NVIDIA/SkillEvaluator)
+[![NVIDIA SkillEvaluator](https://img.shields.io/badge/SkillEvaluator%20Tier%201-99.2%2F100%20%C2%B7%20Grade%20A-10B981?style=flat-square)](./BENCHMARKS.md)
+[![Harness Compatibility](https://img.shields.io/badge/Agent%20Harnesses-7%2F7%20Pass-10B981?style=flat-square)](./BENCHMARKS.md)
+[![PII Scan](https://img.shields.io/badge/PII%20Scan-Pass-10B981?style=flat-square)](./BENCHMARKS.md)
 [![skills.sh](https://img.shields.io/badge/skills.sh-luvdtu%2Fcue--skills-0F172A?style=flat-square)](https://skills.sh/luvdtu/cue-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square)](./LICENSE)
 
 **A lightweight prompt optimizer, prompt enhancer, and prompt compiler for any coding agent or CLI.**
 
-Type `/cue <your rough prompt>` (or `<your rough prompt> /cue`) in **Claude Code, Gemini CLI, Antigravity, Codex, Cursor, Windsurf**, or any compatible agent. Cue turns rough ideas into clear, complete instructions using [Cue](https://cueprompt.in)'s research-backed prompting framework, asks if any key detail is missing, and delivers sharper results on the first try.
+Type `/cue <your rough prompt>` (or `$cue <your rough prompt>` in **OpenAI Codex**, or `cue:` anywhere) in **Claude Code, Codex, Gemini CLI, Antigravity, Cursor, Windsurf**, or any compatible agent. Cue turns rough ideas into clear, complete instructions using [Cue](https://cueprompt.in)'s research-backed prompting framework, checks top-level repo files before asking if any key detail is missing, and delivers sharper results on the first try.
 
 ![Cue /cue-preview terminal demo](./assets/demo.gif)
 
@@ -16,14 +16,14 @@ Type `/cue <your rough prompt>` (or `<your rough prompt> /cue`) in **Claude Code
 
 ## Why `/cue` Instead of Giant Roleplay Skills?
 
-NVIDIA's [SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) benchmarks showed bloated, roleplay-heavy agent skills inflate token burn by **+120.3%** and often score worse than running no skill at all. `luvdtu/cue-skills` (`v1.0.1`) scored **99.2 / 100 (Grade A+)** — **100 Correctness, 100 Reliability, 100 Efficiency** across **7/7 coding agents** *(the only 0.8-point deduction was a static lint note: `"Skill name very short: cue"`).*
+NVIDIA's [SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) research showed bloated, roleplay-heavy agent skills can inflate token burn by **+120.3%** and often score worse than running no skill at all. `luvdtu/cue-skills` (`v1.0.2`) scored **99.2 / 100 (Grade A)** on **SkillEvaluator Tier 1 static quality evaluation** — **100 Correctness, 100 Reliability, 100 Efficiency** across **7/7 coding agents** *(the only 0.8-point deduction was a static lint note: `"Skill name very short: cue"`).* See [BENCHMARKS.md](./BENCHMARKS.md) for the full SkillEvaluator output and Tier 3 roadmap.
 
 | Metric | Giant Roleplay Skill | `luvdtu/cue-skills` (`/cue`) |
 | :--- | :--- | :--- |
-| **NVIDIA SkillEvaluator** | High bloat & overlap penalties | **99.2 / 100 (Grade A+)** |
-| **Token Trajectory** | Up to **+120.3%** token inflation | **100 / 100 Efficiency** (explicit `/cue` trigger only) |
+| **SkillEvaluator (Tier 1 Static)** | High bloat & overlap penalties | **99.2 / 100 (Grade A)** — [full report](./BENCHMARKS.md) |
+| **Trigger Discipline** | Fires broadly / inflates context | **100 / 100 Efficiency** (explicit `/cue` / `$cue` trigger only) |
 | **Fake Expert Personas** | Paragraphs of `"10x engineer"` fluff | **Zero** theatrical roleplay |
-| **Missing Details** | Guesses silently and touches wrong files | **1-round Gap Check** before executing |
+| **Missing Details** | Guesses silently or re-asks stack | **Root manifest check + 1-round Gap Check** before executing |
 | **Paths, Code & Errors** | Frequently paraphrased or dropped | **100% Verbatim Preservation** |
 
 ---
@@ -61,15 +61,21 @@ git clone https://github.com/luvdtu/cue-skills ~/.cursor/plugins/local/cue
 
 ---
 
-## Commands
+## Commands & Agent Invocation
+
+| Agent / Harness | Run Directly | Preview Before Running | Inspect Last Prompt |
+| :--- | :--- | :--- | :--- |
+| **Claude Code, Cursor, Windsurf, Gemini CLI, Antigravity** | `/cue <prompt>` or `<prompt> /cue` | `/cue-preview <prompt>` | `/cue-last` |
+| **OpenAI Codex** | `$cue <prompt>` or `cue: <prompt>` | `$cue-preview <prompt>` or `cue: preview <prompt>` | `$cue-last` or `cue: last` |
+| **Any other agent** | `cue: <prompt>` | `cue: preview <prompt>` | `cue: last` |
 
 | Command | What It Does |
 | :--- | :--- |
-| **`/cue <prompt>`** or **`<prompt> /cue`** | Turns your rough prompt into clear instructions using Cue's research-backed framework, asks concisely only if a required detail is missing, and **executes directly to deliver the finished result**. |
-| **`/cue-preview <prompt>`** *(or `/cue preview <prompt>`)* | Refines your current draft using Cue's framework, asks concisely if any required detail is missing, and outputs **only the completed prompt** (with raw secrets masked as `[REDACTED_SECRET]`) without executing it. |
-| **`/cue-last`** *(or `/cue last`)* | Prints **only** the exact refined prompt used on your previous `/cue` turn (no questions, no commentary, raw secrets masked as `[REDACTED_SECRET]`). |
+| **`/cue` / `$cue`** | Checks top-level repo files (`package.json`, `AGENTS.md`, etc.), structures your draft via Cue's framework, asks concisely only if a required detail is still missing, and **executes directly**. |
+| **`/cue-preview` / `$cue-preview`** | Runs the same compile + Gap Check and outputs **only the exact completed prompt** (raw secrets masked as `[REDACTED_SECRET]`) without executing. Reply `"go"` to run it. |
+| **`/cue-last` / `$cue-last`** | Outputs **only** the refined prompt from the previous `/cue` turn (prints verbatim if preceded by `/cue-preview` -> `"go"`; reconstructs from active session context on direct `/cue` runs, so use `/cue-preview` when you need a guaranteed audit copy across context compaction). |
 
-*(In agents without slash commands, prefix with `cue:`, `cue: preview`, or `cue: last`.)*
+> **Works with `CLAUDE.md`, `AGENTS.md`, and `/plan`:** Cue respects your existing project rules and never overrides them. Use `/cue` before planning or coding to eliminate ambiguous requirements up front.
 
 ---
 
@@ -77,12 +83,12 @@ git clone https://github.com/luvdtu/cue-skills ~/.cursor/plugins/local/cue
 
 Ported directly from Cue's production compiler (`cue-compiler.js`):
 
-1. **100% Verbatim Preservation:** Never drops, blurs, or alters exact quotes, code snippets, URLs, file paths, numbers, dates, error codes, or constraints from your draft.
-2. **Conversation History Isolation (Latest-Wins):** Ignores prior chat turns on standalone prompts; pulls only referenced prior turns (using the latest decision if you changed direction) with **zero workspace crawling** during refinement.
-3. **Front-Load `Goal`, End-Load `Output`:** Built around the *Lost in the Middle* U-shaped transformer attention curve (Liu et al., Stanford / TACL 2024).
-4. **Zero Fake Expert Personas:** Strips `"Act as a world-class 10x engineer"` fluff on coding, math, and analytical tasks (Zheng et al., EMNLP 2024).
-5. **Placeholder & Gap Check (Clarify Before Running):** Checks Cue's framework for genuinely missing required details (like tech stack or target audience) before executing, asks concisely in one turn via the host agent, and executes immediately once answered — eliminating the ~39% multi-turn accuracy drop from underspecified first turns (Laban et al., 2025).
-6. **Reasoning-Native & Safe:** Skips redundant `"think step-by-step"` boilerplate, pauses before live irreversible destructive actions (like `DROP TABLE` or `git push --force`), and masks raw secrets in `/cue last`.
+1. **100% Verbatim Preservation & Secret Masking:** Never drops, blurs, or alters exact quotes, code snippets, URLs, file paths, numbers, dates, error codes, or constraints from your draft. Masks raw secrets as `[REDACTED_SECRET]` and uses `$ENV_VAR` references.
+2. **Root Manifest Check + History Isolation (Latest-Wins):** Checks only top-level repo manifests/instruction files (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `AGENTS.md`, `CLAUDE.md`) before asking stack questions—zero recursive repo crawling. Ignores unrelated prior turns unless referenced.
+3. **Requirements vs. Suggested Defaults:** Never silently turns an assumed technical default (like a retry window) into a hard user requirement; labels added defaults explicitly as `(suggested default)`.
+4. **Blast-Radius Scaling & Dev Guardrails:** Keeps small single-file bug fixes tight (3–5 lines + scope boundary + verification test) instead of dumping distributed-systems checklists onto every edit; applies full backend/data rigor only when the task's blast radius warrants it.
+5. **Research-Backed Structure:** Front-loads `Goal` and end-loads `Output` (*Lost in the Middle*, Liu et al., TACL 2024), strips fake `"10x engineer"` personas (Zheng et al., EMNLP 2024), and catches missing details before Turn 1 to avoid the ~39% multi-turn drift drop (Laban et al., 2025).
+6. **Reasoning-Native & Safe:** Skips redundant `"think step-by-step"` boilerplate and pauses before live irreversible destructive actions (like `DROP TABLE` or `git push --force`).
 
 ---
 
@@ -100,7 +106,7 @@ Goal:
 Design a production-ready webhook delivery and retry architecture for a billing service.
 
 Criteria:
-- Define exponential backoff with jitter, a 72-hour max retry window, and dead-letter handling so transient outages recover without thundering herds.
+- Define exponential backoff with jitter, a max retry window (suggested default: 72 hours — adjust to your SLA), and dead-letter handling so transient outages recover without thundering herds.
 - Enforce idempotency keys and HMAC signature verification so duplicate deliveries never double-process billing events.
 - Include concrete database tables (`webhook_endpoints`, `webhook_deliveries`) and state transitions (`pending`, `succeeded`, `retrying`, `dead_letter`).
 
