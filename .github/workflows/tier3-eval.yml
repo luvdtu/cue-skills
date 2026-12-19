@@ -1,31 +1,26 @@
-name: SkillEvaluator Tier 3 (Vercel AI Gateway · Qwen)
+name: SkillEvaluator Full Publication (Tiers 1, 2, 3 · Qwen)
 
 on:
   workflow_dispatch:
     inputs:
-      max_cases:
-        description: "Max eval cases to run (1 = smoke test, 10 = full publication suite)"
-        required: true
-        default: "10"
-        type: string
-      n_attempts:
-        description: "Attempts per case per arm (1 = lean, 2 = full)"
-        required: true
-        default: "1"
-        type: string
       max_agent_tokens:
-        description: "Hard token budget cap for agent runs"
+        description: "Hard token budget cap for Tier 3 agent runs"
         required: true
-        default: "500000"
+        default: "3000000"
         type: string
       model:
         description: "Vercel AI Gateway model ID"
         required: true
         default: "alibaba/qwen3.7-flash"
         type: string
+      embedding_model:
+        description: "Vercel AI Gateway embedding model ID for Tier 2"
+        required: true
+        default: "openai/text-embedding-3-small"
+        type: string
 
 jobs:
-  tier3-eval:
+  full-publication-eval:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -37,15 +32,22 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Install SkillEvaluator (Tier 3 / Harbor)
+      - name: Install Gitleaks (for Tier 1 Secrets Detection)
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.24.2/gitleaks_8.24.2_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /usr/local/bin gitleaks
+          gitleaks version
+
+      - name: Install SkillEvaluator (All Tiers + Harbor)
         run: uv tool install --python 3.13 "skillevaluator[all]"
 
-      - name: Verify Tier 3 readiness
+      - name: Verify Readiness (Tiers 1, 2, 3)
         env:
           SKILL_EVAL_LLM_PROVIDER: openai-compatible
           SKILL_EVAL_LLM_BASE_URL: https://ai-gateway.vercel.sh/v1
           SKILL_EVAL_LLM_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
           SKILL_EVAL_LLM_MODEL: ${{ inputs.model }}
+          SKILL_EVAL_EMBEDDING_MODEL: ${{ inputs.embedding_model }}
         run: |
           if [ -z "$SKILL_EVAL_LLM_API_KEY" ]; then
             echo "Error: Add AI_GATEWAY_API_KEY in GitHub Repo Settings -> Secrets and variables -> Actions."
@@ -54,29 +56,32 @@ jobs:
           skillevaluator tier3 validate skills/cue
           skillevaluator doctor --tier 3 --env-mode docker
 
-      - name: Run Tier 3 Live A/B Evaluation (Baseline vs /cue)
+      - name: Run Full 3-Tier Publication Validation (Tiers 1 + 2 + 3 · 10 Cases)
         env:
           SKILL_EVAL_LLM_PROVIDER: openai-compatible
           SKILL_EVAL_LLM_BASE_URL: https://ai-gateway.vercel.sh/v1
           SKILL_EVAL_LLM_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
           SKILL_EVAL_LLM_MODEL: ${{ inputs.model }}
+          SKILL_EVAL_EMBEDDING_MODEL: ${{ inputs.embedding_model }}
         run: |
-          mkdir -p tier3-results
-          skillevaluator tier3 evaluate skills/cue \
+          mkdir -p publication-results
+          skillevaluator validate skills/cue \
+            --tiers 1,2,3 \
             -a opencode \
             --agent-model "opencode=openai/${{ inputs.model }}" \
             --env-mode docker \
-            --max-cases "${{ inputs.max_cases }}" \
-            --n-attempts "${{ inputs.n_attempts }}" \
             --max-agent-tokens "${{ inputs.max_agent_tokens }}" \
-            --results-dir tier3-results \
-            --progress plain \
+            --no-autopilot \
+            -r cli,json,html,markdown \
+            -o publication-results \
             --verbose
 
-      - name: Upload Tier 3 Reports (JSON + HTML)
+      - name: Upload Full Publication Reports (JSON + HTML + Markdown)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cue-tier3-qwen-reports
-          path: tier3-results/
+          name: cue-full-publication-reports
+          path: |
+            publication-results/
+            reports/
           retention-days: 30
