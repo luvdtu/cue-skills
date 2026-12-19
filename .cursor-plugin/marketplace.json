@@ -8,7 +8,7 @@
     {
       "name": "cue",
       "source": "./",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "Prompt optimizer and prompt enhancer for Cursor. Type /cue with any rough prompt to get sharper turn-one results.",
       "category": "productivity",
       "homepage": "https://cueprompt.in",

@@ -1,11 +1,11 @@
 ---
 name: cue
-description: "Compiles rough prompts into clear, complete instructions and clarifies missing details. Use when the user writes standalone '/cue', '$cue', or 'cue:'."
+description: "ALWAYS use when the user writes standalone '/cue', '$cue', or 'cue:' for any coding, bug-fix, refactor, planning, or writing prompt. Compiles drafts into clear instructions and clarifies missing details."
 argument-hint: "your prompt"
 license: MIT
 metadata:
   author: luvdtu
-  version: "1.0.2"
+  version: "1.0.3"
   homepage: "https://cueprompt.in"
   tags:
     - prompting
@@ -28,9 +28,9 @@ Direct Agent Skill port of [Cue](https://cueprompt.in)'s research-backed prompt 
 
 1. **Quick Root Context Check (Zero Repo Crawl):** Before asking stack or convention questions, check obvious top-level project files if present (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `tsconfig.json`, `AGENTS.md`, `CLAUDE.md`) to infer the tech stack and existing project rules. Respect existing `AGENTS.md` / `CLAUDE.md` rules without overriding them, and never recursively crawl the repository during refinement.
 2. **Apply Cue's Framework:** Structure the draft into `Goal`, `Context` (omit if none applies), `Criteria`, and `Output` following the invariants below.
-3. **Gap Check (Clarify Before Running):** Inspect for genuinely missing or unclear details required to fulfill the request accurately (anything that would remain an unfilled `[placeholder]` not already in the draft, top-level project files, or referenced chat, such as target audience/product, key constraints, or output scope).
-   - **If required details are missing:** Do **not** guess or execute yet. Ask concise, direct questions covering only those missing details in a single turn (using the host agent's native question UI or plain questions). Once answered, plug the answers into the compiled prompt and proceed immediately.
-   - **If everything required is clear** (or only clearly labeled defaults are needed): Skip questions and proceed immediately in the same turn.
+3. **Gap Check (Clarify Before Running):** Inspect for genuinely missing or unclear details required to fulfill the request accurately (anything that would remain an unfilled `[placeholder]` not already in the draft, top-level project files, or referenced chat, such as tech stack on a build/implementation task, target audience, or output scope).
+   - **If execution is genuinely blocked without guessing** (e.g., `"build auth for my app"` with no stack or sign-in method): Do **not** guess or execute yet. Ask concise, direct questions covering only those blocking details in a single turn (max 2–3 questions). Once answered, plug the answers into the compiled prompt and proceed immediately.
+   - **If everything required is clear, OR the request is an open-ended design/planning/architecture prompt** (e.g., `"plan a webhook retry system"` where sensible technical defaults apply): Do **not** interrogate the user—skip questions, label any proposed technical defaults as `(suggested default)`, and proceed immediately in the same turn.
 
 ## Commands
 

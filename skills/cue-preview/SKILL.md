@@ -1,11 +1,11 @@
 ---
 name: cue-preview
-description: "Previews Cue's refined prompt using Cue's research-backed prompting framework without executing it. Trigger ONLY on '/cue-preview', '$cue-preview', or when asked to preview a Cue prompt."
+description: "ALWAYS use when the user invokes '/cue-preview', '$cue-preview', or asks to preview a Cue prompt. Compiles and displays the refined prompt without executing it."
 argument-hint: "your prompt"
 license: MIT
 metadata:
   author: luvdtu
-  version: "1.0.2"
+  version: "1.0.3"
   homepage: "https://cueprompt.in"
   tags:
     - prompting
@@ -28,9 +28,9 @@ Refines a rough draft using [Cue](https://cueprompt.in)'s research-backed prompt
 
 - Case-insensitive trigger (`/cue-preview <prompt>`, `<prompt> /cue-preview`, `$cue-preview <prompt>` on Codex, or `cue: preview <prompt>`). If sent bare with no text, refine the immediately preceding user request (or ask what to refine if none exists).
 - **Quick Root Context Check:** Before asking stack or convention questions, check obvious top-level project files if present (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `tsconfig.json`, `AGENTS.md`, `CLAUDE.md`) without recursively crawling the repository.
-- **Compile & Gap Check:** Structure the draft into `Goal`, `Context` (omit if none applies), `Criteria`, and `Output` following the invariants below, then check for genuinely missing required details (anything that would remain an unfilled `[placeholder]` not already in the draft, top-level project files, or referenced chat).
-  - **If required details are missing:** Ask concise, direct questions covering only those missing details in one turn (using the host agent's native question UI or plain questions). Once answered, plug the answers in and display the completed preview.
-  - **If everything required is clear** (or only standard defaults are needed): Display the completed preview immediately.
+- **Compile & Gap Check:** Structure the draft into `Goal`, `Context` (omit if none applies), `Criteria`, and `Output` following the invariants below, then check for genuinely blocking missing details (not already in the draft, top-level project files, or referenced chat).
+  - **If execution is genuinely blocked without guessing** (e.g., `"build auth for my app"` with no stack): Ask 2–3 concise questions in one turn, then display the completed preview once answered.
+  - **If everything required is clear, OR the request is an open-ended planning/design prompt** (e.g., `"plan a webhook retry system"`): Do **not** stop to ask questions—label sensible defaults explicitly as `(suggested default)` and display the completed preview immediately.
 - **Output Format (Strict):** Output ONLY the completed prompt inside a single fenced `markdown` block, followed by:
   `Reply "go" to execute, or edit/copy above.`
 - Do **not** execute during `/cue-preview`. If the user replies `"go"` on the next turn, execute the completed prompt immediately.
