@@ -1,6 +1,7 @@
 # Cue Agent Skill & Plugin (`cue-skills`)
 
 [![NVIDIA SkillEvaluator](https://img.shields.io/badge/SkillEvaluator%20Tier%201-99.2%2F100%20%C2%B7%20Grade%20A-10B981?style=flat-square)](./BENCHMARKS.md)
+[![Tier 3 Live A/B](https://img.shields.io/badge/Tier%203%20A%2FB%20(Qwen)-%2D29.9%25%20Tokens%20%C2%B7%20%2B16.7%20pts%20Pass%401-0EA5E9?style=flat-square)](./BENCHMARKS.md)
 [![Harness Compatibility](https://img.shields.io/badge/Agent%20Harnesses-7%2F7%20Pass-10B981?style=flat-square)](./BENCHMARKS.md)
 [![PII Scan](https://img.shields.io/badge/PII%20Scan-Pass-10B981?style=flat-square)](./BENCHMARKS.md)
 [![skills.sh](https://img.shields.io/badge/skills.sh-luvdtu%2Fcue--skills-0F172A?style=flat-square)](https://skills.sh/luvdtu/cue-skills)
@@ -16,12 +17,13 @@ Type `/cue <your rough prompt>` (or `$cue <your rough prompt>` in **OpenAI Codex
 
 ## Why `/cue` Instead of Giant Roleplay Skills?
 
-NVIDIA's [SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) research showed bloated, roleplay-heavy agent skills can inflate token burn by **+120.3%** and often score worse than running no skill at all. `luvdtu/cue-skills` (`v1.0.2`) scored **99.2 / 100 (Grade A)** on **SkillEvaluator Tier 1 static quality evaluation** — **100 Correctness, 100 Reliability, 100 Efficiency** across **7/7 coding agents** *(the only 0.8-point deduction was a static lint note: `"Skill name very short: cue"`).* See [BENCHMARKS.md](./BENCHMARKS.md) for the full SkillEvaluator output and Tier 3 roadmap.
+NVIDIA's [SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) research showed bloated, roleplay-heavy agent skills can inflate token burn by **+120.3%** and often score worse than running no skill at all. `luvdtu/cue-skills` (`v1.0.2`) scored **99.2 / 100 (Grade A)** on **Tier 1 static evaluation** across **7/7 coding agents**, and in our provisional **Tier 3 live Docker A/B benchmark** (`opencode` + `alibaba/qwen3.7-flash`, 6 cases) reduced total agent token burn by **-29.9%** (`221,613` -> `155,239` tokens) while lifting **Pass@1 from 50.0% to 66.7% (+16.7 pts)**. See [BENCHMARKS.md](./BENCHMARKS.md) for the full unedited Tier 1 + Tier 3 breakdown (including the 2 cases that failed and what we're fixing in `v1.0.3`).
 
 | Metric | Giant Roleplay Skill | `luvdtu/cue-skills` (`/cue`) |
 | :--- | :--- | :--- |
 | **SkillEvaluator (Tier 1 Static)** | High bloat & overlap penalties | **99.2 / 100 (Grade A)** — [full report](./BENCHMARKS.md) |
-| **Trigger Discipline** | Fires broadly / inflates context | **100 / 100 Efficiency** (explicit `/cue` / `$cue` trigger only) |
+| **Tier 3 Live A/B (Token Burn)** | Up to **+120.3%** inflation | **`-29.9%` total tokens** (`-61.5%` on Gap Check) |
+| **Tier 3 Live A/B (Pass@1 & Lift)** | Flat or negative lift | **50.0% -> 66.7% Pass@1 (`+16.7 pts`) · `+6.7 pts` Effectiveness** |
 | **Fake Expert Personas** | Paragraphs of `"10x engineer"` fluff | **Zero** theatrical roleplay |
 | **Missing Details** | Guesses silently or re-asks stack | **Root manifest check + 1-round Gap Check** before executing |
 | **Paths, Code & Errors** | Frequently paraphrased or dropped | **100% Verbatim Preservation** |
