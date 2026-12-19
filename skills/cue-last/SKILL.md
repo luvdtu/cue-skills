@@ -4,7 +4,7 @@ description: "Displays the Cue-refined prompt from the previous /cue turn withou
 license: MIT
 metadata:
   author: luvdtu
-  version: "1.0.3"
+  version: "1.1.0"
   homepage: "https://cueprompt.in"
   tags:
     - prompting

@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       max_cases:
-        description: "Max eval cases to run (1 = cheap smoke test, 6 = full suite)"
+        description: "Max eval cases to run (1 = smoke test, 10 = full publication suite)"
         required: true
-        default: "1"
+        default: "10"
         type: string
       n_attempts:
         description: "Attempts per case per arm (1 = lean, 2 = full)"
