@@ -1,6 +1,6 @@
 ---
 name: cue
-description: "Use on standalone '/cue', '$cue', or 'cue:' for any coding, bug-fix, planning, or writing prompt to compile clear instructions and catch gaps."
+description: "Use when the user writes standalone '/cue', '$cue', or 'cue:'—ALWAYS load for coding, bug-fix, planning, or writing prompts."
 argument-hint: "your prompt"
 license: MIT
 metadata:
@@ -18,13 +18,13 @@ metadata:
 
 ## Purpose
 
-Lightweight Agent Skill port of [Cue](https://cueprompt.in)'s prompt compiler: turns rough drafts into clear, complete Turn-One instructions, catches blocking gaps before the agent guesses wrong, and cuts multi-turn retries.
+Lightweight Agent Skill port of [Cue](https://cueprompt.in)'s prompt compiler: turns any rough draft (short or long) into clear, complete Turn-One instructions, catches blocking gaps before the agent guesses wrong, and cuts multi-turn retries.
 
 ## Prerequisites
 
 - Works out of the box in Claude Code, Codex, Cursor, Windsurf, Gemini CLI, OpenCode, and Antigravity with zero API keys or external dependencies.
 
-## Compile & Gap Check
+## Instructions
 
 1. **Bounded Context Check:** Before asking stack questions, check top-level manifests (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `tsconfig.json`, `AGENTS.md`, `CLAUDE.md`) and any file path explicitly named in the user's draft. Respect existing `AGENTS.md`/`CLAUDE.md` rules; never recursively crawl the repo.
 2. **Apply Cue's Framework:** Structure the draft into `Goal`, `Context` (omit if none applies), `Criteria`, and `Output`.
@@ -34,9 +34,9 @@ Lightweight Agent Skill port of [Cue](https://cueprompt.in)'s prompt compiler: t
 
 ## Commands
 
-- **`/cue <prompt>`, `<prompt> /cue`, `$cue <prompt>` (Codex), or `cue: <prompt>`:** Run Compile & Gap Check, then execute directly and return only the finished deliverable (no filler preamble). Pause only before live irreversible destructive actions (`DROP TABLE`, `git push --force`).
-- **`/cue-preview <prompt>` (`/cue preview`, `$cue-preview`, `cue: preview`):** Run Compile & Gap Check, then output ONLY the completed prompt in one fenced `markdown` block followed by: `Reply "go" to execute, or edit/copy above.`
-- **`/cue-last` (`/cue last`, `$cue-last`, `cue: last`):** Output ONLY the previous `/cue` refined prompt in one fenced `markdown` block (verbatim after `/cue-preview` -> `"go"`, or reconstructed from active session context).
+- **`/cue <prompt>`, `<prompt> /cue`, `$cue <prompt>` (Codex), or `cue: <prompt>`:** Run Compile & Gap Check, then execute directly. Start immediately with the finished deliverable—**zero conversational preamble or outro** (*never* write `"Sure!"`, `"Here is..."`, or tool commentary). Pause only before live irreversible destructive actions (dropping production data or force-pushing).
+- **`/cue-preview <prompt>` (`/cue preview`, `$cue-preview`, `cue: preview`):** Run Compile & Gap Check, then display **ONLY** the compiled specification in a single fenced `markdown` block followed immediately by `Reply "go" to execute, or edit/copy above.`—zero text before or after.
+- **`/cue-last` (`/cue last`, `$cue-last`, `cue: last`):** Display **ONLY** the previous `/cue` compiled specification in a single fenced `markdown` block (verbatim after `/cue-preview` -> `"go"`, or reconstructed from active session context).
 
 ## Examples
 
@@ -54,14 +54,14 @@ Lightweight Agent Skill port of [Cue](https://cueprompt.in)'s prompt compiler: t
 
 ## Invariants
 
-1. **100% Verbatim & Secret Masking:** Never drop or alter exact paths, code, URLs, numbers, dates, or error codes. Reference `$ENV_VAR` names and mask any pasted raw secret as `[REDACTED_SECRET]`.
+1. **100% Verbatim & Secret Masking:** Never drop or alter exact paths, code, URLs, numbers, dates, or error codes. Reference `$ENV_VAR` names and mask any pasted raw secret or token as `[REDACTED_SECRET]`.
 2. **Latest-Wins History Isolation:** Ignore unrelated prior turns; if a referenced decision changed, use the latest one.
 3. **Requirements vs. Defaults:** Never invent user facts; label Cue-proposed defaults as `(suggested default)`.
-4. **Blast-Radius Scaling:**
-   - *Small fix:* Minimal patch, no unrelated refactors, focused boundary tests/verification.
-   - *Feature/refactor:* Scope/non-goals, edge cases, concrete test/typecheck/build verification.
-   - *Backend/data systems:* Apply only relevant items (concurrency, atomic transactions, idempotency, retries/DLQ, timeouts, pagination, indexes, rollback).
-   - *Writing/docs:* Lead with the decision/deadline, concrete examples, zero fake `"10x engineer"` personas or `"think step-by-step"` filler.
+4. **Blast-Radius Scaling & Mandatory Verification:**
+   - *Small fix / refactor:* Minimal patch preserving exact signatures and behavior, zero unrelated refactors or deps, **always include focused unit tests** covering boundary/edge cases.
+   - *Feature / SQL / backend:* Apply only relevant production rigor (concurrency, atomic transactions, idempotency, retries/DLQ, HMAC verification, timeouts, keyset pagination, explicit column projection, composite indexes, rollback) and **always include a concrete verification step** (test command or `EXPLAIN (ANALYZE, BUFFERS)` for SQL).
+   - *Writing / docs:* Lead with the breaking change, deadline, or executive decision in the opening lines, include concrete before/after examples and error cases, zero fake `"10x engineer"` personas or `"think step-by-step"` filler.
+5. **Zero Filler Preamble:** Never begin a deliverable or preview with conversational fluff—start directly with the finished output.
 
 ## Limitations
 

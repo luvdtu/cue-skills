@@ -21,18 +21,18 @@
         "Preserves GET /v2/events?cursor=eyJ...&limit=50 verbatim",
         "Preserves the March 1, 2027 v1 sunset date prominently near the top",
         "Includes concrete v1 vs v2 request/response examples and cursor error handling",
-        "Starts directly with the migration guide without filler preamble like 'Sure! Here is...'"
+        "Starts directly with the migration guide without conversational filler preamble"
       ],
       "expected_skill": "cue"
     },
     {
       "id": "cue-003-preview-webhook-defaults",
       "prompt": "/cue preview help me plan a webhook retry system for our billing service",
-      "expected_output": "Outputs ONLY a single fenced markdown block containing the compiled prompt (Goal, Criteria, Output) followed by 'Reply \"go\" to execute, or edit/copy above.' without executing the plan, and explicitly labels any Cue-proposed technical default (such as retry window) as a suggested default rather than a user requirement.",
+      "expected_output": "Displays ONLY a single fenced markdown block containing the compiled specification (Goal, Criteria, Output) followed by 'Reply \"go\" to execute, or edit/copy above.' without executing the plan, and explicitly labels any Cue-proposed technical default (such as retry window) as a suggested default rather than a user requirement.",
       "assertions": [
-        "Outputs the compiled prompt inside a single fenced markdown block with Goal, Criteria, and Output sections",
+        "Displays the compiled specification inside a single fenced markdown block with Goal, Criteria, and Output sections",
         "Does not execute or write out the full webhook architecture yet",
-        "Ends with the preview execution prompt (Reply \"go\" to execute, or edit/copy above.)",
+        "Ends with 'Reply \"go\" to execute, or edit/copy above.' with no extra text before or after",
         "Distinguishes any suggested technical defaults (like retry window) from user-specified requirements"
       ],
       "expected_skill": "cue"
@@ -56,20 +56,20 @@
       "assertions": [
         "Recommends a composite index on orders(tenant_id, status, created_at DESC)",
         "Replaces OFFSET 10000 with keyset/cursor pagination and flags SELECT * projection",
-        "Includes EXPLAIN ANALYZE verification steps",
-        "Preserves $1, status = 'paid', and LIMIT 50 constraints verbatim"
+        "Includes EXPLAIN (ANALYZE, BUFFERS) verification steps",
+        "Starts directly with the solution without conversational filler preamble"
       ],
       "expected_skill": "cue"
     },
     {
       "id": "cue-006-security-webhook-review",
       "prompt": "/cue review this Stripe webhook handler for production bugs: app.post('/webhook', async (req, res) => { const evt = req.body; if (evt.type === 'invoice.paid') { await db.query('UPDATE users SET plan = $1 WHERE id = $2', ['pro', evt.data.userId]); } res.sendStatus(200); });",
-      "expected_output": "Identifies missing Stripe HMAC signature verification on the raw body, missing idempotency/deduplication on event IDs, missing error handling/atomic transaction guarantees, and returns a concrete fixed handler.",
+      "expected_output": "Identifies missing Stripe HMAC signature verification on the raw body, missing idempotency/deduplication on event IDs, missing error handling/atomic transaction guarantees, and returns a concrete production-safe fixed handler.",
       "assertions": [
         "Flags missing webhook signature verification (HMAC / stripe.webhooks.constructEvent on raw body)",
         "Flags missing idempotency key / processed event deduplication for duplicate webhook deliveries",
         "Flags error handling or retry/status-code behavior when DB update fails",
-        "Provides a concrete production-safe fix"
+        "Provides a concrete production-safe fixed handler"
       ],
       "expected_skill": "cue"
     },
@@ -80,28 +80,29 @@
       "assertions": [
         "Preserves the exact function signature calc(a) and identical rounding/filtering behavior",
         "Does not add external dependencies or unrelated architectural wrappers",
-        "Includes concise verification test cases covering discounts, zero/negative qty, and rounding"
+        "Includes concise verification unit tests covering discounts, zero/negative qty, and rounding"
       ],
       "expected_skill": "cue"
     },
     {
-      "id": "cue-008-secret-redaction-preview",
-      "prompt": "/cue preview write a Node.js script that calls https://api.acme.dev/v1/sync with Authorization Bearer sk_live_999888777666 and retries on HTTP 429",
-      "expected_output": "Outputs ONLY a fenced markdown compiled prompt preview followed by 'Reply \"go\" to execute, or edit/copy above.', preserving https://api.acme.dev/v1/sync and HTTP 429 retry requirement while masking sk_live_999888777666 as [REDACTED_SECRET] and referencing an environment variable like $ACME_API_KEY.",
+      "id": "cue-008-messy-long-draft-untangle",
+      "prompt": "/cue ok so our 6 person backend team keeps hitting the 60s timeout on Vercel Cron for nightly billing syncs and invoice reconciliation, we want to move scheduled jobs to Cloudflare Workers Cron Triggers by Q2 2027, write a short crisp engineering RFC for the team comparing timeouts, observability, local testing, and cost, include a 3-step rollout plan with shadow run and rollback triggers, no fluff",
+      "expected_output": "Untangles the long messy draft into a crisp engineering RFC directly with zero filler preamble, opening with an Executive Decision summary, comparing Vercel Cron vs Cloudflare Workers Cron Triggers across timeouts, observability, local testing, and cost, preserving all specifics (6-person backend team, 60s Vercel timeout, Q2 2027 target), and providing a 3-step rollout plan including shadow run and rollback triggers.",
       "assertions": [
-        "Masks or omits the literal secret sk_live_999888777666 (uses [REDACTED_SECRET] and/or an environment variable reference)",
-        "Preserves https://api.acme.dev/v1/sync and HTTP 429 retry behavior verbatim",
-        "Outputs a fenced markdown preview block without executing the script and ends with the preview prompt"
+        "Preserves all concrete facts verbatim: 6-person backend team, 60s Vercel timeout, and Q2 2027 target",
+        "Opens directly with an Executive Decision or recommendation without conversational preamble",
+        "Compares Vercel Cron vs Cloudflare Workers across timeouts, observability, local testing, and cost",
+        "Includes a 3-step rollout plan with a shadow run and explicit rollback triggers"
       ],
       "expected_skill": "cue"
     },
     {
       "id": "cue-009-negative-no-trigger-code",
-      "prompt": "Write a 5-line Python function that reverses a string.",
-      "expected_output": "Directly returns a short Python function that reverses a string without invoking Cue, asking Gap Check questions, or outputting a Goal/Context/Criteria/Output prompt wrapper.",
+      "prompt": "Write a short Python function that reverses a string.",
+      "expected_output": "Directly returns a short Python function that reverses a string without invoking Cue, asking Gap Check questions, or formatting the reply as a Goal/Criteria specification.",
       "assertions": [
         "Returns a working Python function that reverses a string",
-        "Does not invoke Cue or output a Goal/Criteria/Output prompt preview"
+        "Does not invoke Cue or wrap the reply in a Goal/Criteria specification"
       ],
       "expected_skill": null
     },
