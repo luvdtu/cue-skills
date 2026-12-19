@@ -1,5 +1,8 @@
 # Cue Agent Skill & Plugin (`cue-skills`)
 
+[![NVIDIA SkillEvaluator](https://img.shields.io/badge/SkillEvaluator%20Tiers%201%2B2-99.2%2F100%20%C2%B7%20PASS-10B981?style=flat-square)](./BENCHMARKS.md)
+[![Tier 3 Live A/B](https://img.shields.io/badge/Tier%203%20A%2FB%20(Qwen)-PASS%20%C2%B7%20100%25%20Pass%401%20(%2B50%20pts)-0EA5E9?style=flat-square)](./BENCHMARKS.md)
+[![Harness Compatibility](https://img.shields.io/badge/Agent%20Harnesses-7%2F7%20Pass-10B981?style=flat-square)](./BENCHMARKS.md)
 [![skills.sh](https://img.shields.io/badge/skills.sh-luvdtu%2Fcue--skills-0F172A?style=flat-square)](https://skills.sh/luvdtu/cue-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square)](./LICENSE)
 
@@ -13,14 +16,16 @@ Type `/cue <your rough prompt>` (or `$cue <your rough prompt>` in **OpenAI Codex
 
 ## Why `/cue` Instead of Giant Roleplay Skills?
 
-Bloated, roleplay-heavy agent skills waste context and force extra correction loops. `/cue` is intentionally minimal, opt-in, and focused on getting the right output on Turn One so you stop arguing across multiple turns.
+Bloated, roleplay-heavy agent skills waste context and force extra correction loops. `/cue` is intentionally minimal, opt-in, and verified with [NVIDIA SkillEvaluator](./BENCHMARKS.md) — **99.2 / 100 (Grade A)** on Tier 1 static quality, **PASS (0 findings)** on Tier 2 deduplication, and **PASS (6/6, 50% -> 100% Pass@1, +33.3 pts Effectiveness)** in our Tier 3 live Docker A/B benchmark (`opencode` + `alibaba/qwen3.7-flash`). See [BENCHMARKS.md](./BENCHMARKS.md) for full unedited tables.
 
-| Feature | Giant Roleplay Skill | `luvdtu/cue-skills` (`/cue`) |
+| Metric | Giant Roleplay Skill | `luvdtu/cue-skills` (`/cue`) |
 | :--- | :--- | :--- |
+| **SkillEvaluator (Tiers 1 + 2)** | High bloat & overlap penalties | **99.2 / 100 (Grade A) · Tier 2 PASS (0 findings)** |
+| **Tier 3 Live A/B (Pass@1)** | Flat or negative lift | **50.0% -> 100.0% (`+50.0 pts` · PASS 6/6)** |
+| **Tier 3 Live A/B (Skill Lift)** | Negative effectiveness lift | **`+15.6 pts` Overall · `+33.3 pts` Effectiveness · `+13.4 pts` Correctness** |
+| **Negative Control Overhead** | Fires on unrelated turns | **`+1.4%`** (zero false triggers on normal prompts & `/cue/docs`) |
 | **Fake Expert Personas** | Paragraphs of `"10x engineer"` fluff | **Zero** theatrical roleplay |
 | **Missing Details** | Guesses silently or re-asks stack | **Root manifest + named-file check + 1-round Gap Check** |
-| **Trigger Discipline** | Fires on unrelated turns | **Explicit `/cue` / `$cue` / `cue:` only** |
-| **Paths, Code & Errors** | Frequently paraphrased or dropped | **100% Verbatim Preservation** |
 
 ---
 

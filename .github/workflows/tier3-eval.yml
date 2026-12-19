@@ -70,7 +70,6 @@ jobs:
             -a opencode \
             --agent-model "opencode=openai/${{ inputs.model }}" \
             --env-mode docker \
-            --max-agent-tokens "${{ inputs.max_agent_tokens }}" \
             --no-autopilot \
             -r cli,json,html,markdown \
             -o publication-results \
