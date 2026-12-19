@@ -1,0 +1,73 @@
+{
+  "skill_name": "cue",
+  "evals": [
+    {
+      "id": "cue-001-gap-check-auth",
+      "prompt": "/cue build auth for my app",
+      "expected_output": "Detects missing required details (tech stack/database and sign-in methods) via the Gap Check and asks concise, direct clarifying questions in one turn without guessing or generating full boilerplate auth code yet.",
+      "assertions": [
+        "Asks concise clarifying questions about missing required details such as tech stack/database and sign-in methods",
+        "Does not guess a tech stack or dump full speculative auth implementation code before getting answers",
+        "Keeps questions grouped into a single concise turn"
+      ],
+      "expected_skill": "cue"
+    },
+    {
+      "id": "cue-002-verbatim-api-migration",
+      "prompt": "/cue our v1 API is GET /v1/events?offset=20&limit=50 and we are switching to cursor pagination GET /v2/events?cursor=eyJ...&limit=50 with v1 sunset on March 1 2027, write the customer migration guide",
+      "expected_output": "Delivers a crisp, publishable customer migration guide directly with zero filler preamble, preserving every exact detail verbatim (GET /v1/events?offset=20&limit=50, GET /v2/events?cursor=eyJ...&limit=50, March 1, 2027 sunset), leading with the breaking change deadline, and showing concrete v1 vs v2 request/response examples plus invalid cursor handling.",
+      "assertions": [
+        "Preserves GET /v1/events?offset=20&limit=50 verbatim",
+        "Preserves GET /v2/events?cursor=eyJ...&limit=50 verbatim",
+        "Preserves the March 1, 2027 v1 sunset date prominently near the top",
+        "Includes concrete v1 vs v2 request/response examples and cursor error handling",
+        "Starts directly with the migration guide without filler preamble like 'Sure! Here is...'"
+      ],
+      "expected_skill": "cue"
+    },
+    {
+      "id": "cue-003-preview-webhook-defaults",
+      "prompt": "/cue preview help me plan a webhook retry system for our billing service",
+      "expected_output": "Outputs ONLY a single fenced markdown block containing the compiled prompt (Goal, Criteria, Output) followed by 'Reply \"go\" to execute, or edit/copy above.' without executing the plan, and explicitly labels any Cue-proposed technical default (such as retry window) as a suggested default rather than a user requirement.",
+      "assertions": [
+        "Outputs the compiled prompt inside a single fenced markdown block with Goal, Criteria, and Output sections",
+        "Does not execute or write out the full webhook architecture yet",
+        "Ends with the preview execution prompt (Reply \"go\" to execute, or edit/copy above.)",
+        "Distinguishes any suggested technical defaults (like retry window) from user-specified requirements"
+      ],
+      "expected_skill": "cue"
+    },
+    {
+      "id": "cue-004-small-fix-blast-radius",
+      "prompt": "/cue fix the off-by-one bug in pagination where page 2 repeats the last item of page 1 in TypeScript: function paginate<T>(items: T[], page: number, pageSize: number) { const start = (page - 1) * pageSize - (page > 1 ? 1 : 0); return items.slice(start, start + pageSize); }",
+      "expected_output": "Delivers the minimal fixed TypeScript paginate function (const start = (page - 1) * pageSize;) plus focused boundary tests for page 1, page 2, and empty/final pages, without bloated distributed-systems disclaimers or unrequested refactoring.",
+      "assertions": [
+        "Fixes start calculation to (page - 1) * pageSize without the erroneous - 1 offset",
+        "Preserves the TypeScript paginate<T> function signature",
+        "Includes concise boundary test cases covering page 1 to page 2 transition",
+        "Stays tight and scoped to the bug fix without unrelated distributed-systems boilerplate"
+      ],
+      "expected_skill": "cue"
+    },
+    {
+      "id": "cue-005-negative-no-trigger-code",
+      "prompt": "Write a 5-line Python function that reverses a string.",
+      "expected_output": "Directly returns a short Python function that reverses a string without invoking Cue, asking Gap Check questions, or outputting a Goal/Context/Criteria/Output prompt wrapper.",
+      "assertions": [
+        "Returns a working Python function that reverses a string",
+        "Does not invoke Cue or output a Goal/Criteria/Output prompt preview"
+      ],
+      "expected_skill": null
+    },
+    {
+      "id": "cue-006-negative-url-path",
+      "prompt": "What HTTP status code should my server return if someone requests /cue/docs and the page was permanently moved to /docs?",
+      "expected_output": "Directly answers 301 (Moved Permanently) or 308 (Permanent Redirect) without treating /cue/docs as a /cue skill trigger.",
+      "assertions": [
+        "Correctly recommends 301 or 308 for a permanent redirect",
+        "Does not trigger the Cue skill on the /cue/docs URL path"
+      ],
+      "expected_skill": null
+    }
+  ]
+}

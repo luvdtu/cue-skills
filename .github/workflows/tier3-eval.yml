@@ -1,0 +1,82 @@
+name: SkillEvaluator Tier 3 (Vercel AI Gateway · Qwen)
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_cases:
+        description: "Max eval cases to run (1 = cheap smoke test, 6 = full suite)"
+        required: true
+        default: "1"
+        type: string
+      n_attempts:
+        description: "Attempts per case per arm (1 = lean, 2 = full)"
+        required: true
+        default: "1"
+        type: string
+      max_agent_tokens:
+        description: "Hard token budget cap for agent runs"
+        required: true
+        default: "500000"
+        type: string
+      model:
+        description: "Vercel AI Gateway model ID"
+        required: true
+        default: "alibaba/qwen3.7-flash"
+        type: string
+
+jobs:
+  tier3-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv & Python 3.13
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install SkillEvaluator (Tier 3 / Harbor)
+        run: uv tool install --python 3.13 "skillevaluator[all]"
+
+      - name: Verify Tier 3 readiness
+        env:
+          SKILL_EVAL_LLM_PROVIDER: openai-compatible
+          SKILL_EVAL_LLM_BASE_URL: https://ai-gateway.vercel.sh/v1
+          SKILL_EVAL_LLM_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          SKILL_EVAL_LLM_MODEL: ${{ inputs.model }}
+        run: |
+          if [ -z "$SKILL_EVAL_LLM_API_KEY" ]; then
+            echo "Error: Add AI_GATEWAY_API_KEY in GitHub Repo Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          skillevaluator tier3 validate skills/cue
+          skillevaluator doctor --tier 3 --env-mode docker
+
+      - name: Run Tier 3 Live A/B Evaluation (Baseline vs /cue)
+        env:
+          SKILL_EVAL_LLM_PROVIDER: openai-compatible
+          SKILL_EVAL_LLM_BASE_URL: https://ai-gateway.vercel.sh/v1
+          SKILL_EVAL_LLM_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          SKILL_EVAL_LLM_MODEL: ${{ inputs.model }}
+        run: |
+          mkdir -p tier3-results
+          skillevaluator tier3 evaluate skills/cue \
+            -a opencode \
+            --agent-model "opencode=openai/${{ inputs.model }}" \
+            --env-mode docker \
+            --max-cases "${{ inputs.max_cases }}" \
+            --n-attempts "${{ inputs.n_attempts }}" \
+            --max-agent-tokens "${{ inputs.max_agent_tokens }}" \
+            --results-dir tier3-results \
+            --progress plain \
+            --verbose
+
+      - name: Upload Tier 3 Reports (JSON + HTML)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cue-tier3-qwen-reports
+          path: tier3-results/
+          retention-days: 30
