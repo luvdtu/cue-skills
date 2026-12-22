@@ -66,9 +66,10 @@ Measured locally with `skillevaluator quality-check` on widely used coding & dev
 
 | Skill | Score | Grade | Notable SkillEvaluator Findings |
 | :--- | :---: | :---: | :--- |
-| **`luvdtu/cue-skills` (Package Avg)** | **99.2 / 100** | **A** | 0 security/PII/dedup issues; ~950 tokens |
+| **`luvdtu/cue-skills` (Package Avg)** | **99.2 / 100** | **A** | 0 security/PII/dedup issues; ~950 tokens · **Live Tier 3 A/B published** |
 | **`cue` (Primary Skill)** | **97.5 / 100** | **A** | Only deduction: 3-letter name `'cue'` |
 | `skill-creator` | `89.0 / 100` | B | Long description (262 chars), no negative triggers |
+| `getsentry/skills` (`prompt-optimizer`) | `88.5 / 100` | B | Long description (332 chars), no examples, no Tier 3 published |
 | `remotion-best-practices` | `87.2 / 100` | B | Missing examples, validation, limitations |
 | `seo-audit` | `87.0 / 100` | B | Long description (405 chars), no negative triggers |
 | `emil-design-eng` | `86.0 / 100` | B | Large skill (`~6,757` tokens), missing trigger timing |
@@ -76,3 +77,4 @@ Measured locally with `skillevaluator quality-check` on widely used coding & dev
 | `impeccable` | `85.0 / 100` | B | Long description (589 chars), no examples |
 | `design-taste-frontend` | `84.5 / 100` | B | Large skill (`~9,874` tokens), 948-char description |
 | `humanizer` | `80.8 / 100` | B | Long description (684 chars), missing examples |
+| `mattpocock/skills` (`grill-me`) | `79.5 / 100` | C | 7-line wrapper stub, no examples/triggers/validation, no Tier 3 published |
