@@ -18,14 +18,14 @@ Type `/cue <your rough prompt>` (or `$cue <your rough prompt>` in **OpenAI Codex
 
 Bloated agent skills load 6,000–10,000 tokens of fluff and often score Grade B (`80–89/100`) on [NVIDIA SkillEvaluator](./BENCHMARKS.md). `/cue` is ~950 tokens, opt-in, and verified across all 3 tiers — **99.2 / 100 (Grade A)** on Tier 1, **PASS (0 findings)** on Tier 2 deduplication, and **2x Turn-1 Pass@1** in live Docker A/B runs (**50% -> 100% PASS** on the 6-case suite; **44.4% -> 88.9%** on the 10-case suite, cutting tokens by **-46% to -59%** on ambiguous/complex tasks). See [BENCHMARKS.md](./BENCHMARKS.md) for the full breakdown and comparison against popular developer skills.
 
-| Metric | Popular Coding Skills | `luvdtu/cue-skills` (`/cue`) |
-| :--- | :--- | :--- |
-| **SkillEvaluator (Tiers 1 + 2)** | `80.8 – 89.0 / 100` (Grade B) | **99.2 / 100 (Grade A) · Tier 2 PASS (0 findings)** |
-| **Turn-1 Pass@1 (Tier 3 Live A/B)** | Unverified / high context bloat | **2x Pass@1 (`50% -> 100%` 6-case · `44% -> 89%` 10-case)** |
-| **Token Efficiency** | `6,700 – 9,800` tokens loaded | **~950 tokens · `-46%` to `-59%` on complex tasks** |
-| **Negative Control Overhead** | Broad triggers fire unnecessarily | **`~0–1%`** (zero false triggers on normal prompts & `/cue/docs`) |
-| **Fake Expert Personas** | Paragraphs of `"10x engineer"` fluff | **Zero** theatrical roleplay |
-| **Missing Details** | Guesses silently or re-asks stack | **Smart Gap Check + bounded repo check only when needed** |
+| Metric | `luvdtu/cue-skills` (`/cue`) | `getsentry/skills` (`prompt-optimizer`) | `mattpocock/skills` (`grill-me`) |
+| :--- | :---: | :---: | :---: |
+| **SkillEvaluator Tier 1** | **99.2 / 100 (Grade A)** | `88.5 / 100` (Grade B) | `79.5 / 100` (Grade C) |
+| **Tier 3 Live Docker Verdict** | **PASS (6/6 · 100% Pass@1)** | `FAIL` (4/6 · 66.7%) | `FAIL` (3/6 · 50.0%) |
+| **Overall Skill Lift** | **`+15.6 pts`** | `+6.2 pts` | `-6.3 pts` |
+| **Effectiveness Lift** | **`+33.3 pts`** | `+12.1 pts` | `-8.7 pts` |
+| **Correctness Lift** | **`+13.4 pts`** | `+6.6 pts` | `-10.0 pts` |
+| **Token Delta** | **`+1.2%`** *(10-case)* | `-10.4%` | `+64.2%` |
 
 ---
 

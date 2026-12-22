@@ -60,7 +60,26 @@ All numbers below come directly from live [NVIDIA SkillEvaluator](https://github
 
 ---
 
-## 3. How `cue` Compares Against Popular Developer Skills (SkillEvaluator Tier 1)
+## 3. Head-to-Head Tier 3 Docker A/B vs. Top Competitors
+
+Measured live in isolated Docker containers on the exact same agent (`opencode`) and model (`alibaba/qwen3.7-flash`) via GitHub Actions ([Cue Run #50520716288](https://github.com/luvdtu/cue-skills/actions/runs/50520716288) / [10-case Run #51109837746](https://github.com/luvdtu/cue-skills/actions/runs/51109837746) · [Competitor Run #51147999398](https://github.com/luvdtu/cue-skills/actions/runs/51147999398)):
+
+| Metric | **`luvdtu/cue-skills` (`/cue`)** | **`getsentry/skills` (`prompt-optimizer`)** | **`mattpocock/skills` (`grill-me`)** |
+| :--- | :---: | :---: | :---: |
+| **Tier 1 Static Quality** | **`99.2 / 100` (Grade A)** | `88.5 / 100` (Grade B) | `79.5 / 100` (Grade C) |
+| **Tier 3 Verdict** | **`PASS` (6/6)** | `FAIL` (4/6) | `FAIL` (3/6) |
+| **Pass@1 Rate (With Skill)** | **`100.0%` (`+50.0 pts`)** | `66.7%` (`+16.7 pts`) | `50.0%` (`-16.7 pts`) |
+| **Overall Skill Lift** | **`+15.6 pts`** (`79.4% -> 95.0%`) | `+6.2 pts` (`80.7% -> 86.9%`) | `-6.3 pts` (`85.3% -> 79.0%`) |
+| **Effectiveness Lift** | **`+33.3 pts`** (`65.0% -> 98.3%`) | `+12.1 pts` (`65.4% -> 77.5%`) | `-8.7 pts` (`75.8% -> 67.1%`) |
+| **Correctness Lift** | **`+13.4 pts`** (`73.3% -> 86.7%`) | `+6.6 pts` (`76.7% -> 83.3%`) | `-10.0 pts` (`80.0% -> 70.0%`) |
+| **Discoverability / Efficiency** | **`83.3%` / `87.5%`** | `50.0%` / `62.5%` | `66.7%` / `75.0%` |
+| **Token Delta** | **`+1.2%`** *(10-case suite)* | `-10.4%` | `+64.2%` |
+
+*(Fair note: `mattpocock/grill-me` is designed for multi-round interactive architecture interviews rather than Turn-1 execution, which explains its higher token burn and lower Pass@1 on everyday coding tasks.)*
+
+---
+
+## 4. How `cue` Compares Against Popular Developer Skills (SkillEvaluator Tier 1)
 
 Measured locally with `skillevaluator quality-check` on widely used coding & developer skills (December 2026):
 
