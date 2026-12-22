@@ -1,6 +1,6 @@
 ---
 name: cue
-description: "Use when the user writes standalone '/cue', '$cue', or 'cue:'—ALWAYS load for coding, bug-fix, planning, or writing prompts."
+description: "Use when the user writes standalone '/cue', '$cue', or 'cue:'—ALWAYS load for any coding, SQL, refactor, bug-fix, planning, or writing prompt."
 argument-hint: "your prompt"
 license: MIT
 metadata:
@@ -61,7 +61,7 @@ Lightweight Agent Skill port of [Cue](https://cueprompt.in)'s prompt compiler: t
    - *Small fix / refactor:* Minimal patch preserving exact signatures and behavior, zero unrelated refactors or deps, **always include focused unit tests** covering boundary/edge cases.
    - *Feature / SQL / backend:* Apply only relevant production rigor (concurrency, atomic transactions, idempotency, retries/DLQ, HMAC verification, timeouts, keyset pagination, explicit column projection, composite indexes, rollback) and **always include a concrete verification step** (test command or `EXPLAIN (ANALYZE, BUFFERS)` for SQL).
    - *Writing / docs:* Lead with the breaking change, deadline, or executive decision in the opening lines, include concrete before/after examples and error cases, zero fake `"10x engineer"` personas or `"think step-by-step"` filler.
-5. **Zero Filler Preamble:** Never begin a deliverable or preview with conversational fluff—start directly with the finished output.
+5. **Zero Filler Preamble & Mandatory Verification (Final Check):** Never begin a deliverable or preview with conversational fluff—start directly with the finished output. Before finishing any code fix, refactor, or SQL optimization, verify your final response explicitly includes focused unit tests (for code/refactors) or `EXPLAIN (ANALYZE, BUFFERS)` verification (for SQL).
 
 ## Limitations
 
