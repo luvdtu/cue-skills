@@ -1,6 +1,6 @@
 ---
 name: cue
-description: "Use when the user writes standalone '/cue', '$cue', or 'cue:'—ALWAYS load for any coding, SQL, refactor, bug-fix, planning, or writing prompt."
+description: "Use when the message contains standalone '/cue', '$cue', or 'cue:'. ALWAYS load this skill first before answering any /cue prompt."
 argument-hint: "your prompt"
 license: MIT
 metadata:
@@ -26,11 +26,12 @@ Lightweight Agent Skill port of [Cue](https://cueprompt.in)'s prompt compiler: t
 
 ## Instructions
 
-1. **Bounded Context Check:** Before asking stack questions, check top-level manifests (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `tsconfig.json`, `AGENTS.md`, `CLAUDE.md`) and any file path explicitly named in the user's draft. Respect existing `AGENTS.md`/`CLAUDE.md` rules; never recursively crawl the repo.
+1. **Skip Unnecessary File Reads (Save Tokens):** If the user's draft is already self-contained (inline code, SQL query, API spec, or writing draft), do **not** run file-discovery tool calls. Only check top-level manifests (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `tsconfig.json`, `AGENTS.md`, `CLAUDE.md`) or an explicitly named file path when the prompt refers to the current repo/app and omits the stack. Never recursively crawl the repo.
 2. **Apply Cue's Framework:** Structure the draft into `Goal`, `Context` (omit if none applies), `Criteria`, and `Output`.
 3. **Gap Check (Only When Blocked):**
    - **Genuinely blocked without guessing** (e.g., `"build auth for my app"` with no stack or auth method): Do not execute yet. Ask 2–3 concise questions in one turn, plug answers in, then proceed.
    - **Clear request or standard planning/design prompt** (e.g., `"plan a webhook retry system"`): Do not interrogate—label sensible technical defaults as `(suggested default)` and proceed immediately.
+4. **Deliver Complete Turn-One Output (No Follow-Up Needed):** Start immediately with the finished deliverable—zero filler preamble. Every code fix or refactor **must** include focused unit tests covering boundary/edge cases; every SQL optimization **must** include `EXPLAIN (ANALYZE, BUFFERS)` verification; every doc/migration guide **must** lead with the deadline or decision up front.
 
 ## Commands
 
