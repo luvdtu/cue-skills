@@ -1,0 +1,118 @@
+name: Competitor Tier 3 Head-to-Head (prompt-optimizer & grill-me)
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Vercel AI Gateway model ID"
+        required: true
+        default: "alibaba/qwen3.7-flash"
+        type: string
+
+jobs:
+  competitor-tier3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout cue-skills
+        uses: actions/checkout@v4
+
+      - name: Set up uv & Python 3.13
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install SkillEvaluator (All Tiers + Harbor)
+        run: uv tool install --python 3.13 "skillevaluator[all]"
+
+      - name: Clone Competitor Skills & Prepare Fair 6-Case Eval Datasets
+        run: |
+          mkdir -p /tmp/comp-evals
+          git clone --depth 1 https://github.com/getsentry/skills.git /tmp/getsentry-skills
+          git clone --depth 1 https://github.com/mattpocock/skills.git /tmp/mattpocock-skills
+
+          cp -r /tmp/getsentry-skills/skills/prompt-optimizer /tmp/comp-evals/prompt-optimizer
+          cp -r /tmp/mattpocock-skills/skills/productivity/grill-me /tmp/comp-evals/grill-me
+
+          python3 -c '
+          import json, os
+
+          with open("skills/cue/evals/evals.json", encoding="utf-8") as f:
+              cue_evals = json.load(f)["evals"]
+
+          selected_ids = [
+              "cue-001-gap-check-auth",
+              "cue-002-verbatim-api-migration",
+              "cue-004-small-fix-blast-radius",
+              "cue-005-sql-query-optimization",
+              "cue-009-negative-no-trigger-code",
+              "cue-010-negative-url-path",
+          ]
+          base_cases = [c for c in cue_evals if c["id"] in selected_ids]
+
+          cfg = "schema_version: 1\nharbor:\n  n_attempts: 1\n  pass_threshold: 0.5\n  n_concurrent: 4\n  timeout_multiplier: 2.0\n"
+
+          for skill_name, prefix in [("prompt-optimizer", "/prompt-optimizer"), ("grill-me", "/grill-me")]:
+              adapted = []
+              for c in base_cases:
+                  item = json.loads(json.dumps(c))
+                  if item["expected_skill"] == "cue":
+                      item["expected_skill"] = skill_name
+                      item["prompt"] = item["prompt"].replace("/cue ", prefix + " ", 1)
+                  adapted.append(item)
+              edir = f"/tmp/comp-evals/{skill_name}/evals"
+              os.makedirs(edir, exist_ok=True)
+              with open(os.path.join(edir, "evals.json"), "w", encoding="utf-8") as f:
+                  json.dump({"skill_name": skill_name, "evals": adapted}, f, indent=2)
+              with open(os.path.join(edir, "config.yml"), "w", encoding="utf-8") as f:
+                  f.write(cfg)
+              print(f"Prepared {len(adapted)} cases for {skill_name}")
+          '
+
+      - name: Run Tier 3 on getsentry/prompt-optimizer
+        continue-on-error: true
+        env:
+          SKILL_EVAL_LLM_PROVIDER: openai-compatible
+          SKILL_EVAL_LLM_BASE_URL: https://ai-gateway.vercel.sh/v1
+          SKILL_EVAL_LLM_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          SKILL_EVAL_LLM_MODEL: ${{ inputs.model }}
+          SKILL_EVAL_BEHAVIOR_FINAL_RESPONSE_LIMIT: "32000"
+          SKILL_EVAL_BEHAVIOR_CHECK_BUDGET: "64000"
+        run: |
+          mkdir -p comp-results/prompt-optimizer
+          skillevaluator tier3 evaluate /tmp/comp-evals/prompt-optimizer \
+            -a opencode \
+            --agent-model "opencode=openai/${{ inputs.model }}" \
+            --env-mode docker \
+            --n-attempts 1 \
+            --results-dir comp-results/prompt-optimizer \
+            --progress plain \
+            --verbose
+
+      - name: Run Tier 3 on mattpocock/grill-me
+        continue-on-error: true
+        env:
+          SKILL_EVAL_LLM_PROVIDER: openai-compatible
+          SKILL_EVAL_LLM_BASE_URL: https://ai-gateway.vercel.sh/v1
+          SKILL_EVAL_LLM_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          SKILL_EVAL_LLM_MODEL: ${{ inputs.model }}
+          SKILL_EVAL_BEHAVIOR_FINAL_RESPONSE_LIMIT: "32000"
+          SKILL_EVAL_BEHAVIOR_CHECK_BUDGET: "64000"
+        run: |
+          mkdir -p comp-results/grill-me
+          skillevaluator tier3 evaluate /tmp/comp-evals/grill-me \
+            -a opencode \
+            --agent-model "opencode=openai/${{ inputs.model }}" \
+            --env-mode docker \
+            --n-attempts 1 \
+            --results-dir comp-results/grill-me \
+            --progress plain \
+            --verbose
+
+      - name: Upload Competitor Tier 3 Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: competitor-tier3-reports
+          path: comp-results/
+          retention-days: 30
