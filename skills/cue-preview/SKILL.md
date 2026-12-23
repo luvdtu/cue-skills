@@ -55,6 +55,7 @@ Refines a rough draft using [Cue](https://cueprompt.in)'s research-backed prompt
    - **Backend & Data Systems (when relevant to blast radius):** Handle concurrency/race conditions, atomic transactions, idempotency, retries, malformed inputs, lock/timeout guards, error codes, pagination/field projection (`select`), O(1) streaming/batching, required database indexes, worker/tenant isolation, and rollback/verification steps.
    - **Writing & Docs:** Lead with the executive decision or breaking-change deadline up front, stay blameless and concrete, include before/after examples and edge cases, and match audience register (skip fake `"10x engineer"` personas and `"think step-by-step"` boilerplate).
 5. **Zero Filler, Never Truncated:** Keep every section tight, concrete, and directly executable.
+6. **Match User Language:** Always write the compiled specification (including section labels, instructions, and any gap-check questions) in the exact same language and script as the user's draft (including regional languages or transliterated mixes like Hinglish), unless the user explicitly asks for a different output language.
 
 ## Limitations
 

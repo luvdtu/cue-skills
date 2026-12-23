@@ -63,6 +63,7 @@ Lightweight Agent Skill port of [Cue](https://cueprompt.in)'s prompt compiler: t
    - *Feature / SQL / backend:* Apply only relevant production rigor (concurrency, atomic transactions, idempotency, retries/DLQ, HMAC verification, timeouts, keyset pagination, explicit column projection, composite indexes, rollback) and **always include a concrete verification step** (test command or `EXPLAIN (ANALYZE, BUFFERS)` for SQL).
    - *Writing / docs:* Lead with the breaking change, deadline, or executive decision in the opening lines, include concrete before/after examples and error cases, zero fake `"10x engineer"` personas or `"think step-by-step"` filler.
 5. **Zero Filler Preamble & Mandatory Verification (Final Check):** Never begin a deliverable or preview with conversational fluff—start directly with the finished output. Before finishing any code fix, refactor, or SQL optimization, verify your final response explicitly includes focused unit tests (for code/refactors) or `EXPLAIN (ANALYZE, BUFFERS)` verification (for SQL).
+6. **Match User Language:** Always respond, ask gap-check questions, and write compiled specifications in the exact same language and script as the user's prompt (including regional languages or transliterated mixes like Hinglish), unless the user explicitly asks for a different output language.
 
 ## Limitations
 
