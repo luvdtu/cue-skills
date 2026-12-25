@@ -1,31 +1,33 @@
 # Cue Agent Skill & Plugin (`cue-skills`)
 
-[![NVIDIA SkillEvaluator](https://img.shields.io/badge/SkillEvaluator%20Tiers%201%2B2-99.2%2F100%20%C2%B7%20PASS-10B981?style=flat-square)](./BENCHMARKS.md)
-[![Tier 3 Live A/B](https://img.shields.io/badge/Tier%203%20A%2FB%20(Qwen)-PASS%20%C2%B7%20100%25%20Pass%401%20(%2B50%20pts)-0EA5E9?style=flat-square)](./BENCHMARKS.md)
-[![Harness Compatibility](https://img.shields.io/badge/Agent%20Harnesses-7%2F7%20Pass-10B981?style=flat-square)](./BENCHMARKS.md)
 [![skills.sh](https://img.shields.io/badge/skills.sh-luvdtu%2Fcue--skills-0F172A?style=flat-square)](https://skills.sh/luvdtu/cue-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square)](./LICENSE)
 
-**A lightweight prompt optimizer, prompt enhancer, and prompt compiler for any coding agent or CLI.**
+**An on-demand recency-edge scope lock and 300-token Micro-Plan Mode for any coding agent or CLI.**
 
-Type `/cue <your rough prompt>` (or `$cue <your rough prompt>` in **OpenAI Codex**, or `cue:` anywhere) in **Claude Code, Codex, Gemini CLI, Antigravity, Cursor, Windsurf**, or any compatible agent. Cue turns rough ideas into clear, complete instructions using [Cue](https://cueprompt.in)'s research-backed prompting framework, checks top-level repo files before asking if any key detail is missing, and delivers sharper results on the first try.
+Type `/cue <your prompt>` (or `$cue <your prompt>` in **OpenAI Codex**, or `cue:` anywhere) in **Claude Code, Codex, Cursor, Windsurf, OpenCode, Gemini CLI, Antigravity**, or any compatible agent. Plain Markdown only — zero executable scripts, zero API keys, ~470 words.
 
 ![Cue /cue-preview terminal demo](./assets/demo.gif)
 
 ---
 
-## Why `/cue` Instead of Giant Roleplay Skills?
+## Why `/cue` Instead of `CLAUDE.md` or Plan Mode?
 
-Bloated agent skills load 6,000–10,000 tokens of fluff and often score Grade B (`80–89/100`) on [NVIDIA SkillEvaluator](./BENCHMARKS.md). `/cue` is ~950 tokens, opt-in, and verified across all 3 tiers — **99.2 / 100 (Grade A)** on Tier 1, **PASS (0 findings)** on Tier 2 deduplication, and **2x Turn-1 Pass@1** in live Docker A/B runs (**50% -> 100% PASS** on the 6-case suite; **44.4% -> 88.9%** on the 10-case suite, cutting tokens by **-46% to -59%** on ambiguous/complex tasks). See [BENCHMARKS.md](./BENCHMARKS.md) for the full breakdown and comparison against popular developer skills.
+Keep your repo conventions in `CLAUDE.md` / `AGENTS.md`. Use `/cue` when a task is messy, ambiguous, or high-stakes and you want a tight Turn-One execution without burning quota:
 
-| Metric | `luvdtu/cue-skills` (`/cue`) | `getsentry/skills` (`prompt-optimizer`) | `mattpocock/skills` (`grill-me`) |
-| :--- | :---: | :---: | :---: |
-| **SkillEvaluator Tier 1** | **99.2 / 100 (Grade A)** | `88.5 / 100` (Grade B) | `79.5 / 100` (Grade C) |
-| **Tier 3 Live Docker Verdict** | **PASS (6/6 · 100% Pass@1)** | `FAIL` (4/6 · 66.7%) | `FAIL` (3/6 · 50.0%) |
-| **Overall Skill Lift** | **`+15.6 pts`** | `+6.2 pts` | `-6.3 pts` |
-| **Effectiveness Lift** | **`+33.3 pts`** | `+12.1 pts` | `-8.7 pts` |
-| **Correctness Lift** | **`+13.4 pts`** | `+6.6 pts` | `-10.0 pts` |
-| **Token Delta** | **`+1.2%`** *(10-case)* | `-10.4%` | `+64.2%` |
+| Tool | Best For | Where It Hurts |
+| :--- | :--- | :--- |
+| **`CLAUDE.md` / `AGENTS.md`** | Static repo conventions | Always-on token tax every turn; rules drift after `/compact`; no `/preview` command |
+| **Native Plan Mode** | Large multi-module architecture | Often burns 30k–50k+ tokens crawling the repo before touching a line |
+| **`/cue` & `/cue-preview`** | **Everyday messy prompts, bug fixes, refactors, & quick specs** | **Stays dormant (~30 tokens idle); loads on-demand at the recency edge of context** |
+
+### What `/cue` Does on Every Invocation
+1. **Protects Your Quota:** Skips repo discovery on self-contained prompts; reads only top-level manifests (`package.json`, `pyproject.toml`, `CLAUDE.md`, etc.) or explicitly named files when stack context is missing. Never recursively crawls.
+2. **Context-First Gap Gate (Not a 10-Turn Interview):** Checks prior turns and top-level manifests first. Only pauses with 2–3 sharp questions in one turn when a required file or core decision is genuinely missing; otherwise ships immediately.
+3. **Anti-Overengineering & Scope Lock:** Produces the smallest clean fix that preserves existing signatures and behavior. No unrequested wrappers, abstractions, dependencies, or unrelated refactors.
+4. **Honest, Non-Mutating `Verify:` Check:** Ends every code or SQL change with one concise, non-mutating pass/fail check (runs existing repo tests, or gives a 1–3 line self-contained check; wraps write-path DB checks in `BEGIN; ...; ROLLBACK;`). Never scaffolds unrequested test files, never weakens assertions, and pauses before irreversible destructive actions.
+5. **300-Token Micro-Plan Mode (`/cue-preview`):** Compiles rough ideas into one clean, editable spec (`Goal`, `Context`, `Criteria`, `Output`) with every Cue-proposed choice clearly marked `(suggested default)`. Reply `"go"` to execute.
+6. **100% Verbatim & Secret-Safe:** Preserves every exact path, URL, number, date, and constraint verbatim; masks pasted raw secrets as `[REDACTED_SECRET]` and uses `$ENV_VAR` references.
 
 ---
 
@@ -72,30 +74,15 @@ git clone https://github.com/luvdtu/cue-skills ~/.cursor/plugins/local/cue
 
 | Command | What It Does |
 | :--- | :--- |
-| **`/cue` / `$cue`** | Checks top-level repo files (`package.json`, `AGENTS.md`, etc.), structures your draft via Cue's framework, asks concisely only if a required detail is still missing, and **executes directly**. |
-| **`/cue-preview` / `$cue-preview`** | Runs the same compile + Gap Check and outputs **only the exact completed prompt** (raw secrets masked as `[REDACTED_SECRET]`) without executing. Reply `"go"` to run it. |
-| **`/cue-last` / `$cue-last`** | Outputs **only** the refined prompt from the previous `/cue` turn (prints verbatim if preceded by `/cue-preview` -> `"go"`; reconstructs from active session context on direct `/cue` runs, so use `/cue-preview` when you need a guaranteed audit copy across context compaction). |
-
-> **Works with `CLAUDE.md`, `AGENTS.md`, and `/plan`:** Cue respects your existing project rules and never overrides them. Use `/cue` before planning or coding to eliminate ambiguous requirements up front.
-
----
-
-## What Cue Actually Does (Rules & Invariants)
-
-Ported directly from Cue's production compiler (`cue-compiler.js`):
-
-1. **100% Verbatim Preservation & Secret Masking:** Never drops, blurs, or alters exact quotes, code snippets, URLs, file paths, numbers, dates, error codes, or constraints from your draft. Masks raw secrets as `[REDACTED_SECRET]` and uses `$ENV_VAR` references.
-2. **Root Manifest Check + History Isolation (Latest-Wins):** Checks only top-level repo manifests/instruction files (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `AGENTS.md`, `CLAUDE.md`) before asking stack questions—zero recursive repo crawling. Ignores unrelated prior turns unless referenced.
-3. **Requirements vs. Suggested Defaults:** Never silently turns an assumed technical default (like a retry window) into a hard user requirement; labels added defaults explicitly as `(suggested default)`.
-4. **Blast-Radius Scaling & Dev Guardrails:** Keeps small single-file bug fixes tight (3–5 lines + scope boundary + verification test) instead of dumping distributed-systems checklists onto every edit; applies full backend/data rigor only when the task's blast radius warrants it.
-5. **Research-Backed Structure:** Front-loads `Goal` and end-loads `Output` (*Lost in the Middle*, Liu et al., TACL 2024), strips fake `"10x engineer"` personas (Zheng et al., EMNLP 2024), and catches missing details before Turn 1 to avoid the ~39% multi-turn drift drop (Laban et al., 2025).
-6. **Reasoning-Native & Safe:** Skips redundant `"think step-by-step"` boilerplate and pauses before live irreversible destructive actions (like `DROP TABLE` or `git push --force`).
+| **`/cue` / `$cue`** | Runs the context-first Gap Gate, locks scope, and **executes directly** with zero preamble and one concise `Verify:` check. |
+| **`/cue-preview` / `$cue-preview`** | Outputs **only** a single editable fenced `markdown` spec (`Goal`, `Context`, `Criteria`, `Output`) with `(suggested default)` tags — without editing files. Reply `"go"` to run it. |
+| **`/cue-last` / `$cue-last`** | Displays **only** the previous `/cue` compiled spec in one fenced `markdown` block. |
 
 ---
 
 ## Examples (`/cue preview`)
 
-### 1. Rough Planning Prompt -> Production Spec
+### 1. Rough Planning Prompt -> Clean Micro-Plan
 **You type:**
 ```text
 /cue preview plan a webhook retry system for billing
@@ -108,11 +95,11 @@ Design a production-ready webhook delivery and retry architecture for a billing 
 
 Criteria:
 - Define exponential backoff with jitter, a max retry window (suggested default: 72 hours — adjust to your SLA), and dead-letter handling so transient outages recover without thundering herds.
-- Enforce idempotency keys and HMAC signature verification so duplicate deliveries never double-process billing events.
-- Include concrete database tables (`webhook_endpoints`, `webhook_deliveries`) and state transitions (`pending`, `succeeded`, `retrying`, `dead_letter`).
+- Enforce idempotency keys and HMAC signature verification (suggested default) so duplicate deliveries never double-process billing events.
+- Include concrete state transitions (`pending`, `succeeded`, `retrying`, `dead_letter`) while staying stack-agnostic until the DB/queue is confirmed.
 
 Output:
-Deliver the architecture overview, database schema, retry state machine, and failure-handling checklist directly.
+Deliver the architecture overview, retry state machine, and failure-handling checklist directly.
 ```
 
 ### 2. Detailed Technical Draft -> 100% Verbatim Preservation
@@ -139,8 +126,6 @@ Criteria:
 Output:
 Return only the publishable markdown migration guide with no meta-commentary preamble.
 ```
-
-*(With normal `/cue`, Cue applies this internally and immediately delivers the finished migration guide in one turn.)*
 
 ---
 
