@@ -11,13 +11,13 @@ Type `/cue <your prompt>` (or `$cue <your prompt>` in **OpenAI Codex**, or `cue:
 
 ---
 
-## Why `/cue` Instead of `CLAUDE.md` or Plan Mode?
+## Why `/cue` Instead of Static Rules Files or Plan Mode?
 
-Keep your repo conventions in `CLAUDE.md` / `AGENTS.md`. Use `/cue` when a task is messy, ambiguous, or high-stakes and you want a tight Turn-One execution without burning quota:
+Keep your repo conventions in `AGENTS.md`, `CLAUDE.md`, or `.cursorrules`. Use `/cue` across **any coding CLI or IDE** when a task is messy, ambiguous, or high-stakes and you want a tight Turn-One execution without burning quota:
 
 | Tool | Best For | Where It Hurts |
 | :--- | :--- | :--- |
-| **`CLAUDE.md` / `AGENTS.md`** | Static repo conventions | Always-on token tax every turn; rules drift after `/compact`; no `/preview` command |
+| **Static Rules** (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`) | Repo conventions | Always-on token tax every turn; rules drift after compaction; no `/preview` command |
 | **Native Plan Mode** | Large multi-module architecture | Often burns 30k–50k+ tokens crawling the repo before touching a line |
 | **`/cue` & `/cue-preview`** | **Everyday messy prompts, bug fixes, refactors, & quick specs** | **Stays dormant (~30 tokens idle); loads on-demand at the recency edge of context** |
 
