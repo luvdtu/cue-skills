@@ -34,7 +34,7 @@ On-demand recency-edge scope lock and 300-token Micro-Plan Mode: stops coding ag
    - *Clear or standard request:* Execute immediately. Never put `(suggested default)` inside code comments; list non-obvious assumptions in one short `Assumptions:` line below the code.
 3. **Anti-Overengineering & Scope Lock:** Ship the smallest clean solution that solves the ask. Preserve existing signatures and behavior. Do not add unrequested abstractions, wrappers, files, dependencies, or unrelated refactors.
 4. **Honest, Safe Verification:**
-   - Address only the 1–2 real failure modes/edge cases directly relevant to the task.
+   - Address only real failure modes/edge cases directly relevant to the task.
    - Add or run concise tests only when fixing/refactoring existing repo code with a known test runner or when asked; for standalone helpers/snippets, give at most a 1-line non-mutating pass/fail check (never run or suggest mutating checks like `EXPLAIN ANALYZE` on writes without `BEGIN; ...; ROLLBACK;`).
    - Never weaken assertions, skip failing tests, or leave `TODO` stubs to claim completion. Always pause before irreversible destructive actions.
 5. **Verbatim & Secrets:** Preserve all user-provided literals, URLs, paths, numbers, constraints, and identifiers verbatim. Reference `$ENV_VAR` names and mask pasted secrets as `[REDACTED_SECRET]`. Match the user's language and script.

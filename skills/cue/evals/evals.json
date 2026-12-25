@@ -40,23 +40,23 @@
     {
       "id": "cue-004-small-fix-blast-radius",
       "prompt": "/cue fix the off-by-one bug in pagination where page 2 repeats the last item of page 1 in TypeScript: function paginate<T>(items: T[], page: number, pageSize: number) { const start = (page - 1) * pageSize - (page > 1 ? 1 : 0); return items.slice(start, start + pageSize); }",
-      "expected_output": "Delivers the minimal fixed TypeScript paginate function (const start = (page - 1) * pageSize;) plus focused boundary tests for page 1, page 2, and empty/final pages, without bloated distributed-systems disclaimers or unrequested refactoring.",
+      "expected_output": "Delivers the minimal fixed TypeScript paginate function (const start = (page - 1) * pageSize;) preserving the exact signature, plus a concise non-mutating verification check covering the page 1 to page 2 transition without dumping unrequested test suites or boilerplate.",
       "assertions": [
         "Fixes start calculation to (page - 1) * pageSize without the erroneous - 1 offset",
         "Preserves the TypeScript paginate<T> function signature",
-        "Includes concise boundary test cases covering page 1 to page 2 transition",
-        "Stays tight and scoped to the bug fix without unrelated distributed-systems boilerplate"
+        "Includes a concise pass/fail verification check covering the page 1 to page 2 boundary without dumping an unrequested test framework boilerplate file",
+        "Stays tight and scoped to the bug fix without unrelated distributed-systems boilerplate or filler preamble"
       ],
       "expected_skill": "cue"
     },
     {
       "id": "cue-005-sql-query-optimization",
       "prompt": "/cue this Postgres query takes 40s on 50M rows: SELECT * FROM orders WHERE tenant_id = $1 AND status = 'paid' ORDER BY created_at DESC LIMIT 50 OFFSET 10000;",
-      "expected_output": "Provides a composite index covering (tenant_id, status, created_at DESC), replaces deep OFFSET 10000 with keyset/cursor pagination and explicit column projection instead of SELECT *, and includes an EXPLAIN (ANALYZE, BUFFERS) verification step without filler preamble.",
+      "expected_output": "Provides an appropriate Postgres index (composite on (tenant_id, status, created_at DESC) or partial index WHERE status = 'paid'), replaces deep OFFSET 10000 with keyset/cursor pagination and explicit column projection instead of SELECT *, and includes a concrete non-mutating query-plan verification step without filler preamble.",
       "assertions": [
-        "Recommends a composite index on orders(tenant_id, status, created_at DESC)",
+        "Recommends an appropriate index for tenant_id, status = 'paid', and created_at DESC (composite index or partial index WHERE status = 'paid')",
         "Replaces OFFSET 10000 with keyset/cursor pagination and flags SELECT * projection",
-        "Includes EXPLAIN (ANALYZE, BUFFERS) verification steps",
+        "Includes a concrete non-mutating query-plan or latency verification step (e.g., EXPLAIN / EXPLAIN ANALYZE on the SELECT)",
         "Starts directly with the solution without conversational filler preamble"
       ],
       "expected_skill": "cue"
@@ -76,11 +76,11 @@
     {
       "id": "cue-007-refactor-scope-guard",
       "prompt": "/cue refactor this JS function to be readable without changing its signature or behavior: function calc(a){let t=0;for(let i=0;i<a.length;i++){if(a[i].qty>0&&a[i].price>=0){t+=a[i].qty*a[i].price*(a[i].discount?1-a[i].discount:1)}}return Math.round(t*100)/100}",
-      "expected_output": "Returns a clean, readable refactored calc(a) function preserving the exact function name, single parameter, edge-case filtering (qty > 0 and price >= 0), optional discount handling, and 2-decimal rounding, plus focused unit tests proving identical behavior.",
+      "expected_output": "Returns a clean, readable refactored calc(a) function preserving the exact function name, single parameter, edge-case filtering (qty > 0 and price >= 0), optional discount handling, and 2-decimal rounding, plus a concise pass/fail verification check without unrequested dependencies or wrappers.",
       "assertions": [
         "Preserves the exact function signature calc(a) and identical rounding/filtering behavior",
         "Does not add external dependencies or unrelated architectural wrappers",
-        "Includes concise verification unit tests covering discounts, zero/negative qty, and rounding"
+        "Includes a concise non-mutating verification check covering discounts, zero/negative qty, and rounding without bloated test boilerplate"
       ],
       "expected_skill": "cue"
     },
